@@ -12,7 +12,7 @@ npm run build
 npm run migrate:local
 ```
 
-Provision local test users with `python scripts/provision_users.py` (then run the printed local D1 command). Start the Pages app with `npm run dev:cf`. The Vite-only `npm run dev` command does not run Pages Functions or D1, so use it only for static UI work.
+For local API tests, run the migrations and start the full Workers app with `npm run dev:worker`. Wrangler serves Vite `dist/` assets and routes `/api/*` to the native Worker. The Vite-only `npm run dev` command is for static UI work and does not run the API or D1.
 
 ## Catalogue
 
@@ -24,17 +24,17 @@ The frontend uses the generated files (not a sample dataset), caches catalogue p
 
 ```sh
 npm run build
-npm run functions:check
+npm run worker:check
 npx playwright install chromium
 npm run test:browser
 python -m unittest discover -s tests -v
 npm run migrate:local
-npm run dev:cf
+npm run dev:worker
 python scripts/test_local_api.py
 ```
 
-The API check expects `npm run dev:cf` to be serving on `http://127.0.0.1:8788`. See [deployment](docs/DEPLOYMENT.md), [maintenance](docs/MAINTENANCE.md), [schema](docs/CATALOG_SCHEMA.md), and the [implementation checklist](docs/IMPLEMENTATION_PLAN.md).
+The API check expects `npm run dev:worker` to be serving on `http://127.0.0.1:8787`. See [deployment](docs/DEPLOYMENT.md), [maintenance](docs/MAINTENANCE.md), [schema](docs/CATALOG_SCHEMA.md), and the [implementation checklist](docs/IMPLEMENTATION_PLAN.md).
 
 ## Production setup
 
-Production deployment requires a Cloudflare account and a GitHub repository configured to build this Pages project. The repository contains no Cloudflare account credentials or D1 database ID, so no remote resources have been created or deployed. Exact zero-cost-tier deployment steps and the remaining external setup are documented in [DEPLOYMENT.md](docs/DEPLOYMENT.md).
+Production deployment uses Cloudflare Workers Builds with Static Assets. No remote Worker deployment was performed for this migration. Exact setup steps are documented in [DEPLOYMENT.md](docs/DEPLOYMENT.md).

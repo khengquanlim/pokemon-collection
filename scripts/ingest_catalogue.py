@@ -312,11 +312,11 @@ def build_catalogue(refresh: bool, workers: int):
             for relative, cards in details_by_file.items():
                 encoded = json.dumps(cards, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
                 if len(encoded) > 24 * 1024 * 1024:
-                    raise RuntimeError(f"CardCorpus detail partition exceeds Pages limit: {relative}")
+                    raise RuntimeError(f"CardCorpus detail partition exceeds Workers Static Assets limit: {relative}")
                 (temp_dir / relative.removeprefix("/catalogue/")).write_bytes(encoded)
                 detail_hashes[cards[0]["setId"]] = hashlib.sha256(encoded).hexdigest()
             # Initial browse data excludes physical variant detail and repeated provenance;
-            # shards keep each Cloudflare Pages static asset comfortably below 25 MiB.
+            # shards keep each Cloudflare Workers Static Asset comfortably below 25 MiB.
             index_fields = ("id", "lang", "name", "englishName", "englishNames", "collectorNumber",
                             "collectorIdentifiers", "setId", "setName", "series", "releaseDate", "rarity",
                             "imageId", "artworkGroupId", "exclusivity", "defaultVariantCollectionId")
@@ -326,7 +326,7 @@ def build_catalogue(refresh: bool, workers: int):
                 chunk = index_records[offset:offset + 3500]
                 index_bytes = json.dumps(chunk, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
                 if len(index_bytes) > 24 * 1024 * 1024:
-                    raise RuntimeError(f"CardCorpus search shard exceeds Cloudflare Pages asset limit: {lang} ({len(index_bytes)} bytes)")
+                    raise RuntimeError(f"CardCorpus search shard exceeds Cloudflare Workers Static Assets limit: {lang} ({len(index_bytes)} bytes)")
                 filename = f"{lang}-{offset // 3500:03d}.json"
                 (temp_dir / filename).write_bytes(index_bytes)
                 chunk_files.append({"file": f"/catalogue/{filename}", "count": len(chunk), "bytes": len(index_bytes), "sha256": hashlib.sha256(index_bytes).hexdigest()})

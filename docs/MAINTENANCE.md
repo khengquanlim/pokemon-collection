@@ -8,7 +8,7 @@ python scripts/ingest_catalogue.py --workers 28
 
 Use `--refresh` to fetch the latest CardCorpus index, four physical language catalogs and every referenced set file. Inspect manifest counts, the generated diff and the output validation. On any missing/malformed source record or asset-size failure, the staged build aborts and leaves the previous catalogue in place. Then run the catalogue tests and frontend build before committing.
 
-The importer is idempotent and uses CardCorpus's native set/card IDs. It does not write to D1 or delete collection records. The scheduled GitHub Actions workflow fetches fresh CardCorpus data daily and supports `workflow_dispatch`; it commits only generated catalogue output. Because GitHub suppresses downstream push builds for workflow-token commits, configure the Cloudflare Pages deploy hook secret `CLOUDFLARE_PAGES_DEPLOY_HOOK` for changed catalogue updates to publish. Without it, generated data is committed but remains unpublished until the next Pages build.
+The importer is idempotent and uses CardCorpus's native set/card IDs. It does not write to D1 or delete collection records. The scheduled GitHub Actions workflow fetches fresh CardCorpus data daily and supports `workflow_dispatch`; it commits only generated catalogue output. It then triggers the Workers Builds deploy hook stored in the GitHub secret `CLOUDFLARE_WORKER_DEPLOY_HOOK`, so workflow-token catalogue commits are published even when they do not start another GitHub Actions run.
 
 ## Correct data
 
@@ -22,10 +22,10 @@ The importer is idempotent and uses CardCorpus's native set/card IDs. It does no
 
 ```sh
 npm run build
-npm run functions:check
+npm run worker:check
 python -m unittest discover -s tests -v
 npm run migrate:local
-npm run dev:cf
+npm run dev:worker
 python scripts/test_local_api.py
 ```
 

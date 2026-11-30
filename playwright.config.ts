@@ -5,14 +5,14 @@ export default defineConfig({
   fullyParallel: false,
   reporter: 'list',
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL: 'http://127.0.0.1:8787',
     browserName: 'chromium',
     headless: true,
     serviceWorkers: 'block',
   },
   webServer: {
-    command: 'npm run preview -- --host 127.0.0.1 --port 4173',
-    url: 'http://127.0.0.1:4173',
+    command: 'npm run dev:worker',
+    url: 'http://127.0.0.1:8787',
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,
   },

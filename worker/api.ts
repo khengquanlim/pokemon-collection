@@ -1,7 +1,7 @@
-interface Env { DB: D1Database; GITHUB_TOKEN?:string; GITHUB_OWNER?:string; GITHUB_REPO?:string }
+export interface Env { DB: D1Database; GITHUB_TOKEN?:string; GITHUB_OWNER?:string; GITHUB_REPO?:string }
 const json = (body: unknown, statusOrInit: number | ResponseInit = 200, headers: HeadersInit = {}) => {
  const init = typeof statusOrInit === 'number' ? {status:statusOrInit,headers} : statusOrInit;
- return new Response(JSON.stringify(body), { ...init, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...(init.headers||{}) } });
+ return new Response(JSON.stringify(body), { ...init, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options':'nosniff', 'referrer-policy':'strict-origin-when-cross-origin', 'x-frame-options':'DENY', 'permissions-policy':'camera=(), microphone=(), geolocation=()', ...(init.headers||{}) } });
 };
 const enc = new TextEncoder();
 const bytesToHex = (b: ArrayBuffer) => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -19,7 +19,7 @@ async function authorized(request:Request,env:Env){
  const user = await userFor(request,env);
  return user ? {user} : {response:json({error:'Authentication required'},401)};
 }
-export const onRequest: PagesFunction<Env> = async ({request,env}) => {
+export async function handleApiRequest(request: Request, env: Env): Promise<Response> {
  const url = new URL(request.url), path = url.pathname.replace(/^\/api\/?/, '');
  if (path === 'health' && request.method === 'GET') return json({ok:true});
  if(path==='auth/login'&&(request.headers.get('Sec-Fetch-Site')==='cross-site'||(request.headers.get('Origin')&&new URL(request.headers.get('Origin')!).host!==url.host)))return json({error:'Cross-site request blocked'},403);
@@ -151,4 +151,4 @@ export const onRequest: PagesFunction<Env> = async ({request,env}) => {
   const id=decodeURIComponent(path.slice('custom-cards/'.length));await env.DB.batch([env.DB.prepare('DELETE FROM collection_items WHERE collection_id=? AND card_id=?').bind(user.collection_id,id),env.DB.prepare('DELETE FROM custom_cards WHERE id=? AND collection_id=?').bind(id,user.collection_id)]);return json({ok:true});
  }
  return json({error:'Not found'},404);
-};
+}

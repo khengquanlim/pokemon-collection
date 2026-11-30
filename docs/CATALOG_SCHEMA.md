@@ -11,7 +11,7 @@ Each language search shard contains compact physical card records with:
 - `artworkGroupId`: `cardcorpus-painting:{native painting id}` where the source supplies a painting pointer.
 - `exclusivity`: unknown unless explicitly verified; no absence-based exclusive label is generated.
 
-Physical variant arrays are in lazy per-set files. Each detail row retains the CardCorpus variant IDs, names, roles, finishes, editions, stamps and other supplied variant metadata. The search catalogue is sharded to keep individual assets comfortably below Cloudflare Pages' 25 MiB file limit. Ownership remains in D1 and is not embedded in catalogue assets.
+Physical variant arrays are in lazy per-set files. Each detail row retains the CardCorpus variant IDs, names, roles, finishes, editions, stamps and other supplied variant metadata. The search catalogue is sharded to keep individual assets comfortably below Cloudflare Workers Static Assets' 25 MiB file limit. Ownership remains in D1 and is not embedded in catalogue assets.
 
 Manual printings are retained as correction inputs. A manual record that resolves to a CardCorpus printing enriches missing metadata but never creates a duplicate card or supplies an image URL. `data/artwork-overrides.json` remains the reviewed correction layer; native painting links take priority. The catalogue builder stages, validates and atomically swaps its output so a source/schema/size failure leaves the prior catalogue intact.
 

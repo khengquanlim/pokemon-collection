@@ -1,4 +1,4 @@
-name: Catalogue sync
+name: Catalogue sync and Worker deployment
 on:
   schedule:
     - cron: '17 2 * * *'
@@ -37,13 +37,13 @@ jobs:
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
-      - name: Deploy updated catalogue to Pages
+      - name: Deploy updated catalogue to Workers Builds
         if: steps.commit.outputs.changed == 'true'
         env:
-          PAGES_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_PAGES_DEPLOY_HOOK }}
+          WORKER_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_WORKER_DEPLOY_HOOK }}
         run: |
-          if [ -n "$PAGES_DEPLOY_HOOK" ]; then
-            curl --fail --silent --show-error --request POST "$PAGES_DEPLOY_HOOK"
+          if [ -n "$WORKER_DEPLOY_HOOK" ]; then
+            curl --fail --silent --show-error --request POST "$WORKER_DEPLOY_HOOK"
           else
-            echo "::warning::CLOUDFLARE_PAGES_DEPLOY_HOOK is not configured; catalogue data was committed, but Pages will not rebuild automatically."
+            echo "::warning::CLOUDFLARE_WORKER_DEPLOY_HOOK is not configured; catalogue data was committed, but Workers Builds was not triggered."
           fi

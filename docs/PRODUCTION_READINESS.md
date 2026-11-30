@@ -10,12 +10,12 @@ The prior catalogue transitioned 32,084 old IDs into CardCorpus IDs. A further 1
 
 - Python catalogue tests: 8 passed against the generated CardCorpus records.
 - TypeScript and Vite production build: passed.
-- Pages Functions TypeScript check: passed.
-- Playwright desktop and mobile tests: 2 passed, including exact 243/SM-P ordering, verified related printings, actual language-specific image URLs, ownership indicator, rarity/language filters and mobile layout.
-- Local Pages Functions/D1 integration: passed two-user auth and sharing, protected collection/custom-card/remap routes, collection CRUD/status/quantity/import, CardCorpus sync with ownership present, safe legacy remap, collision preservation and custom-card CRUD.
+- Workers TypeScript check and Vite production build: passed.
+- Playwright suite: 5 passed, including exact 243/SM-P ordering, verified related printings, image loading, ownership, filters, Settings, modal behavior, and overflow/layout checks at 360, 390, 430, 768, 1280, 1440 and 1920 pixels. Tests now use `wrangler dev` and Workers Static Assets.
+- Local Workers/D1 integration: passed two-user auth and sharing, protected collection/custom-card/remap routes, collection CRUD/status/quantity/import, CardCorpus sync with ownership present, safe legacy remap, collision preservation and custom-card CRUD.
 - Clean-checkout CardCorpus sync: passed with no copied `.cache` directory; all four complete language catalogs and retained migration metadata generated from CardCorpus's public API.
 - Image sample audit: 10/10 valid AVIF responses per language; targeted Eevee images 4/4 valid.
 
 ## External setup still required
 
-No production Cloudflare account credentials or GitHub remote are present in this workspace. Create/bind the free-tier D1 database, set its UUID, apply remote migrations, provision the two real accounts, configure Pages Git integration and add the `CLOUDFLARE_PAGES_DEPLOY_HOOK` GitHub secret for workflow-triggered deployments. Then perform HTTPS login, cross-device ownership sync and first legacy migration smoke tests. Card image assets remain copyrighted by their owners; the app uses CardCorpus's documented remote image endpoint without mirroring them.
+No remote Worker deployment was performed. The existing production D1 database UUID and binding are retained; database creation and account provisioning are not required. The account owner must verify the `DB` binding points to the existing `pokemon-collection` database, connect Workers Builds to GitHub with branch `main`, build command `npm run build` and deploy command `npx wrangler deploy`, set the `CLOUDFLARE_WORKER_DEPLOY_HOOK` GitHub secret, and perform HTTPS login, cross-device collection, PWA and first legacy migration smoke tests. Card image assets remain copyrighted by their owners; the app uses CardCorpus's documented remote image endpoint without mirroring them.

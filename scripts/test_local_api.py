@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Local D1/Pages Functions integration check; seeds and removes disposable users."""
+"""Local D1/Workers integration check; seeds and removes disposable users."""
 import base64, hashlib, json, os, secrets, subprocess, sys, urllib.error, urllib.request, uuid
 
-BASE=os.environ.get('APP_URL','http://127.0.0.1:8788')
+BASE=os.environ.get('APP_URL','http://127.0.0.1:8787')
 def q(x): return "'"+str(x).replace("'","''")+"'"
 def sql(command):
  path='.cache/local-test.sql';os.makedirs('.cache',exist_ok=True);open(path,'w',encoding='utf-8').write(command)

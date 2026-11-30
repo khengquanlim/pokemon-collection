@@ -1,1 +1,4 @@
-# Pages Functions use D1 locally. No production secrets are required for the core app.
+# Workers use D1 locally. Optional workflow-dispatch settings:
+# GITHUB_TOKEN=
+# GITHUB_OWNER=
+# GITHUB_REPO=

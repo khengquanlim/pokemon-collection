@@ -12,7 +12,7 @@ This checklist records the current repository state. External production account
 - [x] Retain CardCorpus native physical variant IDs/metadata in lazy per-set detail files while keeping collection variant keys compatible with existing ownership.
 - [x] Preserve manual printing entries as correction inputs, without duplicate physical cards or third-party image URLs.
 - [x] Migrate 32,084 prior catalogue/manual IDs; publish 13,300 unresolved IDs without deleting corresponding D1 rows. Authenticated remaps preserve existing rows when a destination collision exists.
-- [x] Generate Cloudflare Pages-safe search shards; largest generated asset is below 3 MiB and set detail files load lazily.
+- [x] Generate Cloudflare Workers Static Assets-safe search shards; largest generated asset is below 3 MiB and set detail files load lazily.
 - [x] Attribute CardCorpus CC BY 4.0 metadata; document that CardCorpus images are copyrighted separately and accessed remotely only.
 - [x] Use simple exclusivity tags/filters but classify no cards exclusive without positive global evidence; document this limitation.
 - [ ] Confirm no collection-owned TCGdex IDs remain after the first authenticated production migration and review unresolved IDs with the collection owners.
@@ -29,12 +29,13 @@ This checklist records the current repository state. External production account
 
 - [x] GitHub Actions daily and manual CardCorpus sync from a clean checkout; API cache is only an optimization and not a prerequisite.
 - [x] Staged catalogue validation and atomic replacement; generated catalogue changes never write to D1 or delete ownership.
-- [x] Cloudflare Pages build config, D1 binding/migrations, environment examples and zero-cost tier intent are documented.
-- [ ] Production D1 creation, binding, remote migrations, two account provisioning, GitHub Pages hookup/deploy hook and production smoke test require the account owner.
+- [x] Cloudflare Workers Static Assets config, D1 binding/migrations, environment examples and zero-cost tier intent are documented.
+- [ ] Production Worker cutover, existing D1 binding verification, Workers Builds Git integration/deploy hook and production smoke test require the account owner. Existing production accounts and database are retained.
 
 ## Validation
 
-- [x] Catalogue integration tests validate all four actual CardCorpus languages, image IDs/coverage, real Eevee painting relationships, cross-language coverage, variants, attribution terms, Pages file limits and ownership migration accounting.
+- [x] Catalogue integration tests validate all four actual CardCorpus languages, image IDs/coverage, real Eevee painting relationships, cross-language coverage, variants, attribution terms, Workers Static Assets file limits and ownership migration accounting.
 - [x] Representative remote image probes validate actual AVIF response MIME/signatures.
-- [x] Run the production build, TypeScript/Functions checks, browser tests, catalogue unit tests and two-session local D1 integration after the CardCorpus frontend adaptation; all passed in this work session.
+- [x] Run the production build, Worker TypeScript check, browser tests at seven widths, catalogue unit tests and two-session local D1 integration on the Workers runtime; all passed in this work session.
+- [x] Replace Pages Functions with a native Workers API entry point, preserve SPA/static asset behavior, D1 binding and security/cache headers, and run browser/API tests through `wrangler dev`.
 - [ ] Verify the first authenticated ownership remap in production and review any collision count before closing the migration.
