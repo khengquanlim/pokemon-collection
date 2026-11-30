@@ -1,0 +1,40 @@
+# Persistent implementation checklist
+
+This checklist records the current repository state. External production account setup remains separate from code readiness.
+
+## Card catalogue migration
+
+- [x] Replace TCGdex import and hybrid matching with CardCorpus API v1 as the single catalogue source.
+- [x] Import the complete available physical English, Japanese, Traditional Chinese and Simplified Chinese card records from their native language catalogs.
+- [x] Follow native set pointers and validate card/set records, stable native IDs, language filters, unique IDs and full index-to-set coverage before publishing output.
+- [x] Use CardCorpus `picture.front.image` IDs and its documented image URL template; retain image-specific copyright notes and do not mirror card art.
+- [x] Use native painting IDs for artwork equivalence; exact collector IDs remain first in search and verified group members follow.
+- [x] Retain CardCorpus native physical variant IDs/metadata in lazy per-set detail files while keeping collection variant keys compatible with existing ownership.
+- [x] Preserve manual printing entries as correction inputs, without duplicate physical cards or third-party image URLs.
+- [x] Migrate 32,084 prior catalogue/manual IDs; publish 13,300 unresolved IDs without deleting corresponding D1 rows. Authenticated remaps preserve existing rows when a destination collision exists.
+- [x] Generate Cloudflare Pages-safe search shards; largest generated asset is below 3 MiB and set detail files load lazily.
+- [x] Attribute CardCorpus CC BY 4.0 metadata; document that CardCorpus images are copyrighted separately and accessed remotely only.
+- [x] Use simple exclusivity tags/filters but classify no cards exclusive without positive global evidence; document this limitation.
+- [ ] Confirm no collection-owned TCGdex IDs remain after the first authenticated production migration and review unresolved IDs with the collection owners.
+
+## Application features
+
+- [x] Minimal responsive image-first browsing, exact collector search, English-name search, language/expansion/rarity/status/ownership filters and expansion completion counts.
+- [x] Owned, Ordered/Pending Arrival and Wishlist statuses, quantities, shared D1 collection and duplicate purchase indicators.
+- [x] Username/password authentication, two shared users, secure sessions, protected collection/custom-card routes and provisioning flow.
+- [x] Manual cards, collection import/export, physical variants, IndexedDB catalogue/ownership cache, offline stale-data state and PWA shell.
+- [x] Keep camera identification optional and outside catalogue migration scope.
+
+## Sync and deployment
+
+- [x] GitHub Actions daily and manual CardCorpus sync from a clean checkout; API cache is only an optimization and not a prerequisite.
+- [x] Staged catalogue validation and atomic replacement; generated catalogue changes never write to D1 or delete ownership.
+- [x] Cloudflare Pages build config, D1 binding/migrations, environment examples and zero-cost tier intent are documented.
+- [ ] Production D1 creation, binding, remote migrations, two account provisioning, GitHub Pages hookup/deploy hook and production smoke test require the account owner.
+
+## Validation
+
+- [x] Catalogue integration tests validate all four actual CardCorpus languages, image IDs/coverage, real Eevee painting relationships, cross-language coverage, variants, attribution terms, Pages file limits and ownership migration accounting.
+- [x] Representative remote image probes validate actual AVIF response MIME/signatures.
+- [x] Run the production build, TypeScript/Functions checks, browser tests, catalogue unit tests and two-session local D1 integration after the CardCorpus frontend adaptation; all passed in this work session.
+- [ ] Verify the first authenticated ownership remap in production and review any collision count before closing the migration.

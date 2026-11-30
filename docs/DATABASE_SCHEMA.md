@@ -1,0 +1,18 @@
+# Shared D1 schema
+
+Apply numbered migrations in order with Wrangler. Catalogue cards stay in static JSON; D1 is the authority for shared accounts and ownership.
+
+- `users`: case-insensitive unique usernames and salted PBKDF2-SHA-256 password hashes.
+- `collections`: shared collection metadata.
+- `collection_members`: links each of the two provisioned accounts to a collection.
+- `sessions`: hashed opaque session tokens, user reference, expiry, and timestamps.
+- `login_attempts`: hashed IP key and rolling login failure count.
+- `collection_items`: one row per collection, stable printing ID, and physical variant; statuses are Wishlist, Ordered, or Owned; quantity is at least one.
+- `custom_cards`: manually registered missing printings scoped to the shared collection.
+- `catalogue_sync_requests`: cooldown/audit records for manual GitHub workflow dispatch.
+
+The Pages Function API in `functions/api/[[path]].ts` provides `/api/auth/login`, `/api/auth/me`, `/api/auth/logout`, `/api/collection`, `/api/collection/adjust`, `/api/collection/import`, `/api/custom-cards`, and `/api/catalogue/sync`. Mutations require a valid session, same-origin request, parameterized SQL, and input validation. There is no public registration endpoint.
+
+Collection keys are stable card IDs plus variant IDs, so a catalogue update cannot delete or rewrite ownership. If an upstream printing is missing temporarily, the app retains the corresponding ownership row and can still export it. A matching generated card ID restores its display automatically.
+
+Create the initial accounts using `scripts/provision_users.py` and follow the prompts. Never manually insert plaintext passwords.

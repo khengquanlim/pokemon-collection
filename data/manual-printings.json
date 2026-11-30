@@ -1,0 +1,96 @@
+[
+  {
+    "id": "manual:ja:sm-p:243",
+    "sourceId": "243/SM-P",
+    "source": "manual reference; Pokémon Card Game Classroom promo",
+    "lang": "JP",
+    "name": "イーブイ",
+    "englishName": "Eevee",
+    "collectorNumber": "243/SM-P",
+    "collectorIdentifiers": [
+      "243/SM-P",
+      "243 SM-P"
+    ],
+    "setId": "SM-P",
+    "setName": "SM-P Promotional cards",
+    "series": "Sun & Moon",
+    "rarity": "Promo",
+    "category": "Pokemon",
+    "types": [
+      "Colorless"
+    ],
+    "dexId": [
+      133
+    ],
+    "illustrator": "Mizue",
+    "variants": [],
+    "artworkGroupId": null,
+    "exclusivity": "Unverified",
+    "mappingConfidence": null
+  },
+  {
+    "id": "manual:ja:sm-p:295",
+    "sourceId": "295/SM-P",
+    "source": "manual reference; Daiichi Pan promo",
+    "lang": "JP",
+    "name": "イーブイ",
+    "englishName": "Eevee",
+    "collectorNumber": "295/SM-P",
+    "collectorIdentifiers": [
+      "295/SM-P",
+      "295 SM-P"
+    ],
+    "setId": "SM-P",
+    "setName": "SM-P Promotional cards · Daiichi Pan",
+    "series": "Sun & Moon",
+    "rarity": "Promo",
+    "category": "Pokemon",
+    "types": [
+      "Colorless"
+    ],
+    "dexId": [
+      133
+    ],
+    "illustrator": "Mizue",
+    "variants": [
+      {
+        "type": "stamped",
+        "stamps": [
+          "Daiichi Pan Pok?mon Pan logo"
+        ]
+      }
+    ],
+    "artworkGroupId": null,
+    "exclusivity": "Unverified",
+    "mappingConfidence": null
+  },
+  {
+    "id": "manual:zh-tw:ac2d:133",
+    "sourceId": "AC2D-133",
+    "source": "Pokémon Asia (Taiwan) official card search, record 5148",
+    "lang": "ZH-TW",
+    "name": "伊布",
+    "englishName": "Eevee",
+    "collectorNumber": "133/176",
+    "collectorIdentifiers": [
+      "133/176",
+      "133 176"
+    ],
+    "setId": "AC2D",
+    "setName": "G超起始牌組 美夢成真組合篇",
+    "series": "Sun & Moon",
+    "rarity": "Unknown",
+    "category": "Pokemon",
+    "types": [
+      "Colorless"
+    ],
+    "dexId": [
+      133
+    ],
+    "illustrator": "Mizue",
+    "variants": [],
+    "artworkGroupId": null,
+    "exclusivity": "Unverified",
+    "mappingConfidence": null
+  }
+]

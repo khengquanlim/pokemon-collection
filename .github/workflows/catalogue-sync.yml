@@ -1,0 +1,49 @@
+name: Catalogue sync
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/ingest_catalogue.py'
+      - 'data/artwork-overrides.json'
+      - 'data/manual-printings.json'
+      - '.github/workflows/catalogue-sync.yml'
+concurrency:
+  group: catalogue-sync
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Import CardCorpus languages
+        run: python scripts/ingest_catalogue.py --refresh --workers 28
+      - name: Commit catalogue changes
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/catalogue
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Update Pokémon TCG catalogue"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Deploy updated catalogue to Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          PAGES_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_PAGES_DEPLOY_HOOK }}
+        run: |
+          if [ -n "$PAGES_DEPLOY_HOOK" ]; then
+            curl --fail --silent --show-error --request POST "$PAGES_DEPLOY_HOOK"
+          else
+            echo "::warning::CLOUDFLARE_PAGES_DEPLOY_HOOK is not configured; catalogue data was committed, but Pages will not rebuild automatically."
+          fi

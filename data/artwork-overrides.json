@@ -1,0 +1,15 @@
+{
+  "groups": [
+    {
+      "id": "eevee-mizue-243-sm184",
+      "members": [
+        "cardcorpus:japanese/sun-moon-promos:243",
+        "cardcorpus:japanese/sun-moon-promos:295",
+        "cardcorpus:english/sm-black-star-promos:sm184",
+        "cardcorpus:zh-hant/gx-starter-deck-dreams-come-true-collection:133"
+      ],
+      "provenance": "Reviewed CardCorpus v1 painting relationships; all four records natively reference eevee-qqhs. Japanese prints 243 and 295 are distinct records and both link to the English and Traditional Chinese counterpart."
+    }
+  ],
+  "exclusivity": []
+}
