@@ -12,7 +12,7 @@ def main():
     usernames=[input('First username: ').strip(),input('Second username: ').strip()]
     if not all(usernames) or usernames[0].casefold()==usernames[1].casefold(): raise SystemExit('Enter two unique usernames.')
     passwords=[getpass.getpass(f'Password for {name}: ') for name in usernames]
-    if any(len(x)<12 for x in passwords): raise SystemExit('Use passwords with at least 12 characters.')
+    if any(len(x)<8 for x in passwords): raise SystemExit('Use passwords with at least 8 characters.')
     c=str(uuid.uuid4()); ids=[str(uuid.uuid4()),str(uuid.uuid4())]
     statements=[f"INSERT INTO collections(id,name) VALUES({sql(c)},'Shared collection');"]
     for i,(name,pw) in enumerate(zip(usernames,passwords)):

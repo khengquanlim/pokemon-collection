@@ -6,11 +6,7 @@ BASE=os.environ.get('APP_URL','http://127.0.0.1:8788')
 def q(x): return "'"+str(x).replace("'","''")+"'"
 def sql(command):
  path='.cache/local-test.sql';os.makedirs('.cache',exist_ok=True);open(path,'w',encoding='utf-8').write(command)
- if os.name=='nt':
-  script=f"npm exec --yes --package=node@22 -- node node_modules/wrangler/bin/wrangler.js d1 execute pokemon-collection --local --file {path}"
-  subprocess.run(['powershell.exe','-NoProfile','-Command',script],check=True,stdout=subprocess.DEVNULL)
- else:
-  subprocess.run(['npm','exec','--yes','--package=node@22','--','node','node_modules/wrangler/bin/wrangler.js','d1','execute','pokemon-collection','--local','--file',path],check=True,stdout=subprocess.DEVNULL)
+ subprocess.run(['node','node_modules/wrangler/bin/wrangler.js','d1','execute','pokemon-collection','--local','--file='+path],check=True,stdout=subprocess.DEVNULL)
 class Client:
  def __init__(self): self.cookie=''
  def request(self,path,method='GET',body=None):

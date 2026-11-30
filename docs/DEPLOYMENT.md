@@ -43,7 +43,7 @@ python scripts/provision_users.py
 npx wrangler d1 execute pokemon-collection --remote --file=provision-users.sql
 ```
 
-Provisioning prompts for two unique usernames and private passwords, writes PBKDF2 password hashes and a shared collection SQL file, and never writes plaintext passwords. Delete `provision-users.sql` after applying; it contains password hashes. Repeat provisioning only to create a new collection, not to rotate a password.
+Provisioning prompts for two unique usernames and private passwords of at least 8 characters, writes PBKDF2 password hashes and a shared collection SQL file, and never writes plaintext passwords. Delete `provision-users.sql` after applying; it contains password hashes. Repeat provisioning only to create a new collection, not to rotate a password.
 
 ## Environment variables and secrets
 

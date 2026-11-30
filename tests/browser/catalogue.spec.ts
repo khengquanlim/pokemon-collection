@@ -25,7 +25,7 @@ async function openSharedCollection(page: Page) {
     body: JSON.stringify({ cards: [] }),
   }));
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Find your next favorite.' })).toBeVisible();
+  await expect(page.getByPlaceholder('Search card name, collector number, or expansion…')).toBeVisible();
   await expect.poll(() => page.locator('article.card').count(), { timeout: 30_000 }).toBeGreaterThan(0);
 }
 
@@ -69,7 +69,7 @@ test('desktop search, related printings, images, ownership and rarity/language f
   ), { timeout: 30_000 }).toBeGreaterThanOrEqual(3);
 
   await cards.first().click();
-  await expect(page.getByText('Other printings')).toBeVisible();
+  await expect(page.getByText('Related printings')).toBeVisible();
   await expect(page.locator('.printing')).toHaveCount(4);
   await expect.poll(() => page.locator('.printing img').evaluateAll(images =>
     images.filter(image => (image as HTMLImageElement).naturalWidth > 0).length,
@@ -79,7 +79,7 @@ test('desktop search, related printings, images, ownership and rarity/language f
 
   await search.fill('');
   await page.getByRole('button', { name: 'Filters' }).click();
-  await page.getByLabel('Language').selectOption('JP');
+  await page.locator('.filters label').filter({ hasText: 'Language' }).locator('select').selectOption('JP');
   await page.getByLabel('Rarity').selectOption({ label: 'Promo' });
   const filtered = page.locator('article.card');
   await expect.poll(() => filtered.count()).toBeGreaterThan(0);
@@ -112,8 +112,68 @@ test('mobile layout keeps two image cards readable and controls on screen', asyn
   expect(geometry.cardWidth).toBeGreaterThan(150);
   expect(geometry.gridColumns.split(' ').length).toBe(2);
   await page.getByRole('button', { name: 'Filters' }).click();
-  const languageFilter = page.getByLabel('Language');
+  const languageFilter = page.locator('.filters label').filter({ hasText: 'Language' }).locator('select');
   await expect(languageFilter).toBeVisible();
   expect((await languageFilter.boundingBox())!.x).toBeGreaterThanOrEqual(0);
   expect((await languageFilter.boundingBox())!.x + (await languageFilter.boundingBox())!.width).toBeLessThanOrEqual(390);
+});
+
+test('binder layout stays readable without horizontal overflow from phone to wide desktop', async ({ page }) => {
+  await openSharedCollection(page);
+  for (const width of [360, 390, 430, 768, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const measurements = await page.evaluate(() => {
+      const card = document.querySelector('article.card')!;
+      const image = card.querySelector('.photo img') as HTMLImageElement;
+      const imageBox = (image || card.querySelector('.photo')!).getBoundingClientRect();
+      return {
+        viewport: innerWidth,
+        document: document.documentElement.scrollWidth,
+        columns: getComputedStyle(document.querySelector('.grid')!).gridTemplateColumns.split(' ').length,
+        imageFit: image ? getComputedStyle(image).objectFit : 'contain',
+        imageBox: imageBox.toJSON(),
+        cardBox: card.getBoundingClientRect().toJSON(),
+        identifier: card.querySelector('.cardFoot b')?.getBoundingClientRect().toJSON(),
+      };
+    });
+    expect(measurements.document, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(width);
+    expect(measurements.imageFit).toBe('contain');
+    expect(measurements.imageBox.width).toBeGreaterThan(0);
+    expect(measurements.imageBox.height).toBeGreaterThan(0);
+    expect(measurements.identifier?.width).toBeGreaterThan(0);
+    if (width <= 600) expect(measurements.columns, `mobile columns at ${width}px`).toBe(2);
+    if (width >= 1280) expect(measurements.columns, `desktop columns at ${width}px`).toBeGreaterThanOrEqual(5);
+  }
+});
+
+test('settings has no stray plus markers and manual registration is collapsed', async ({ page }) => {
+  await openSharedCollection(page);
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await expect(page.getByText('Register a missing card')).toBeVisible();
+  await expect(page.locator('.manualSection')).not.toHaveAttribute('open', '');
+  await expect(page.locator('.settings')).not.toContainText(/^\+/m);
+  await page.locator('.manualSection summary').click();
+  await expect(page.getByLabel('Printed name')).toBeVisible();
+});
+
+test('detail modal fits mobile viewport, supports preview and related-printing navigation', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await openSharedCollection(page);
+  await page.getByPlaceholder('Search card name, collector number, or expansion…').fill('243/SM-P');
+  const cards = page.locator('article.card');
+  await expect(cards).toHaveCount(4);
+  await cards.first().click();
+  const modal = page.getByRole('dialog', { name: /card details/i });
+  await expect(modal).toBeVisible();
+  const modalBox = await modal.boundingBox();
+  expect(modalBox!.width).toBeLessThanOrEqual(360);
+  expect(modalBox!.height).toBeLessThanOrEqual(780);
+  await modal.getByRole('button', { name: /view card full screen/i }).click();
+  await expect(page.getByRole('dialog', { name: 'Full-screen card image' })).toBeVisible();
+  await page.getByRole('button', { name: 'Close preview' }).click();
+  await modal.getByRole('button', { name: /133\/176/ }).click();
+  await expect(modal.getByRole('heading', { name: 'Eevee' })).toBeVisible();
+  await expect(modal.locator('.details').getByText('133/176', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Close details' }).click();
+  await expect(page.locator('article.card')).toHaveCount(4);
 });
