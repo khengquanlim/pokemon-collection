@@ -48,7 +48,7 @@ This migration has not been run remotely. If pending migrations are reported, ap
 ```powershell
 npx wrangler deploy
 Remove-Item Env:D1_DATABASE_ID
-git restore wrangler.toml
+node scripts/configure_worker.mjs --restore
 ```
 
 ## First deployment and Workers Builds
@@ -62,7 +62,7 @@ npm run build
 npx wrangler login
 npx wrangler deploy
 Remove-Item Env:D1_DATABASE_ID
-git restore wrangler.toml
+node scripts/configure_worker.mjs --restore
 ```
 
 This publishes a Worker at its `workers.dev` address. The command was not run remotely as part of this migration.
@@ -91,3 +91,24 @@ The GitHub sync workflow also requires repository Actions write access so its wo
 5. Once the Worker is confirmed, disable automatic Pages production deployments and retire the old Pages project if desired.
 
 Static asset security/cache headers are in `public/_headers` and are copied into `dist/`. API JSON responses set `no-store` and security headers in the Worker. Login cookies remain `Secure`, `HttpOnly`, `SameSite=Strict` with the existing expiry. The service worker and web app manifest remain static assets under `public/`.
+
+## Repair authentication hashes for Workers
+
+Cloudflare Workers currently rejects Web Crypto PBKDF2 requests above 100,000 iterations. Cardfolio now provisions and verifies `PBKDF2-HMAC-SHA-256` at exactly 100,000 iterations, with a cryptographically random 16-byte salt and 32-byte derived key. A legacy 310,000-iteration hash is rejected as an ordinary failed login (HTTP 401), not allowed to throw HTTP 500. Reset affected existing accounts once using the script below. It updates only `users.password_hash` and deletes those users' active sessions so they must sign in again; it does not delete accounts, collection memberships, or ownership rows.
+
+Run these commands in PowerShell from the repository root. First authenticate, copy the existing `pokemon-collection` UUID from `d1 list`, and inject it into the local Wrangler config. Confirm the preflight query returns exactly `kqlim` and `ctyx`. The script securely prompts for each new password twice (minimum 8 characters) and writes only salted hashes to an ignored SQL file:
+
+```powershell
+npx wrangler login
+npx wrangler d1 list
+$env:D1_DATABASE_ID = "<existing pokemon-collection D1 UUID>"
+node scripts/configure_worker.mjs
+npx wrangler d1 execute pokemon-collection --remote --command="SELECT username FROM users WHERE username COLLATE NOCASE IN ('kqlim','ctyx') ORDER BY username;"
+python scripts/reset_user_passwords.py
+npx wrangler d1 execute pokemon-collection --remote --file=reset-passwords.sql
+Remove-Item .\reset-passwords.sql
+Remove-Item Env:D1_DATABASE_ID
+node scripts/configure_worker.mjs --restore
+```
+
+The reset script does not create users and must not be replaced with the initial-account provisioning script. Verify both users can log in after the update. Do not commit or share `reset-passwords.sql`; it contains password hashes.

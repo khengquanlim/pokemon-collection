@@ -16,3 +16,5 @@ The Workers API in `worker/api.ts`, routed by `worker/index.ts`, provides `/api/
 Collection keys are stable card IDs plus variant IDs, so a catalogue update cannot delete or rewrite ownership. If an upstream printing is missing temporarily, the app retains the corresponding ownership row and can still export it. A matching generated card ID restores its display automatically.
 
 Create the initial accounts using `scripts/provision_users.py` and follow the prompts. Never manually insert plaintext passwords.
+
+Passwords use exactly 100,000 PBKDF2-HMAC-SHA-256 iterations, a random 16-byte salt and a 32-byte derived key to fit the Cloudflare Workers Web Crypto iteration limit. Existing hashes above this limit fail login safely and need a hash-only update with `scripts/reset_user_passwords.py`; that script preserves user, collection membership and ownership rows while revoking the reset users' active sessions.

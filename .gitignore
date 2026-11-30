@@ -9,6 +9,7 @@ dist/
 .dev.vars
 !.dev.vars.example
 provision-users.sql
+reset-passwords.sql
 __pycache__/
 test-results/
 playwright-report/

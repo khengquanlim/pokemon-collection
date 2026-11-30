@@ -1,4 +1,7 @@
 export interface Env { DB: D1Database; GITHUB_TOKEN?:string; GITHUB_OWNER?:string; GITHUB_REPO?:string }
+const PBKDF2_ITERATIONS = 100_000;
+const PBKDF2_SALT_BYTES = 16;
+const PBKDF2_DERIVED_BYTES = 32;
 const json = (body: unknown, statusOrInit: number | ResponseInit = 200, headers: HeadersInit = {}) => {
  const init = typeof statusOrInit === 'number' ? {status:statusOrInit,headers} : statusOrInit;
  return new Response(JSON.stringify(body), { ...init, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options':'nosniff', 'referrer-policy':'strict-origin-when-cross-origin', 'x-frame-options':'DENY', 'permissions-policy':'camera=(), microphone=(), geolocation=()', ...(init.headers||{}) } });
@@ -33,11 +36,22 @@ export async function handleApiRequest(request: Request, env: Env): Promise<Resp
   const row=await env.DB.prepare('SELECT id,username,password_hash FROM users WHERE username=? COLLATE NOCASE').bind(username).first<{id:string;username:string;password_hash:string}>();
   let valid=false;
   if(row){
-   const [scheme,iterations,salt64,expected64]=row.password_hash.split('$');
-   if(scheme==='pbkdf2'&&iterations&&salt64&&expected64){
-    const material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);
-    const derived=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:Uint8Array.from(atob(salt64),c=>c.charCodeAt(0)),iterations:Number(iterations)},material,256);
-    valid=bytesToHex(derived)===Uint8Array.from(atob(expected64),c=>c.charCodeAt(0)).reduce((s,b)=>s+b.toString(16).padStart(2,'0'),'');
+   const [scheme,iterationValue,salt64,expected64]=row.password_hash.split('$');
+   const iterations=Number(iterationValue);
+   if(scheme==='pbkdf2'&&Number.isSafeInteger(iterations)&&iterations===PBKDF2_ITERATIONS&&salt64&&expected64){
+    try {
+     const salt=Uint8Array.from(atob(salt64),c=>c.charCodeAt(0));
+     const expected=Uint8Array.from(atob(expected64),c=>c.charCodeAt(0));
+     if(salt.length===PBKDF2_SALT_BYTES&&expected.length===PBKDF2_DERIVED_BYTES){
+      const material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);
+      const derived=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations},material,PBKDF2_DERIVED_BYTES*8);
+      valid=bytesToHex(derived)===bytesToHex(expected.buffer);
+     }
+    } catch {
+     // Bad or unsupported stored hashes are treated as failed authentication,
+     // never allowed to turn the login endpoint into a runtime error.
+     valid=false;
+    }
    }
   }
   if(!row||!valid){

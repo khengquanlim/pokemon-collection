@@ -2,11 +2,15 @@
 """Generate initial D1 SQL for two users and their shared collection."""
 import base64, getpass, hashlib, secrets, sys, uuid
 
+PBKDF2_ITERATIONS = 100_000
+PBKDF2_SALT_BYTES = 16
+PBKDF2_DERIVED_BYTES = 32
+
 def sql(s): return "'" + s.replace("'", "''") + "'"
 def password_hash(password):
-    salt=secrets.token_bytes(16); iterations=310_000
-    key=hashlib.pbkdf2_hmac('sha256',password.encode(),salt,iterations,dklen=32)
-    return 'pbkdf2$%d$%s$%s'%(iterations,base64.b64encode(salt).decode(),base64.b64encode(key).decode())
+    salt=secrets.token_bytes(PBKDF2_SALT_BYTES)
+    key=hashlib.pbkdf2_hmac('sha256',password.encode(),salt,PBKDF2_ITERATIONS,dklen=PBKDF2_DERIVED_BYTES)
+    return 'pbkdf2$%d$%s$%s'%(PBKDF2_ITERATIONS,base64.b64encode(salt).decode(),base64.b64encode(key).decode())
 
 def main():
     usernames=[input('First username: ').strip(),input('Second username: ').strip()]

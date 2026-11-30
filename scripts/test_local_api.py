@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Local D1/Workers integration check; seeds and removes disposable users."""
 import base64, hashlib, json, os, secrets, subprocess, sys, urllib.error, urllib.request, uuid
+sys.path.insert(0,'scripts')
+from provision_users import PBKDF2_ITERATIONS, password_hash
 
 BASE=os.environ.get('APP_URL','http://127.0.0.1:8787')
 def q(x): return "'"+str(x).replace("'","''")+"'"
@@ -28,17 +30,27 @@ def request(opener,path,method='GET',body=None):
  except urllib.error.HTTPError as e:return e.code,json.loads(e.read() or b'{}'),e.headers
 def main():
  collection,user1,user2,card=[str(uuid.uuid4()) for _ in range(4)];names=['test-'+secrets.token_hex(5),'test-'+secrets.token_hex(5)];password='Test-'+secrets.token_urlsafe(24)
- salt=secrets.token_bytes(16);digest=hashlib.pbkdf2_hmac('sha256',password.encode(),salt,310000,32);hashed='pbkdf2$310000$'+base64.b64encode(salt).decode()+'$'+base64.b64encode(digest).decode()
+ assert PBKDF2_ITERATIONS==100000
+ hashed=password_hash(password)
  sql(f"INSERT INTO collections(id,name) VALUES({q(collection)},'Integration test'); INSERT INTO users(id,username,password_hash) VALUES({q(user1)},{q(names[0])},{q(hashed)}); INSERT INTO users(id,username,password_hash) VALUES({q(user2)},{q(names[1])},{q(hashed)}); INSERT INTO collection_members(collection_id,user_id,role) VALUES({q(collection)},{q(user1)},'owner'); INSERT INTO collection_members(collection_id,user_id,role) VALUES({q(collection)},{q(user2)},'member');")
  try:
   a=client();b=client()
   assert a.request('api/collection')[0]==401,'Unauthenticated read must be denied'
   assert a.request('api/custom-cards')[0]==401,'Unauthenticated custom-card reads must be denied'
   assert a.request('api/collection/remap','POST',{'mappings':[]})[0]==401,'Unauthenticated ownership remapping must be denied'
-  s,login,_=a.request('api/auth/login','POST',{'username':names[0],'password':password});assert s==200,login
+  s,login,login_headers=a.request('api/auth/login','POST',{'username':names[0],'password':password});assert s==200,login
+  cookie=login_headers.get('set-cookie','');assert all(flag in cookie for flag in ('HttpOnly','Secure','SameSite=Strict')),'Session cookie security attributes must remain enabled'
   s,login2,_=b.request('api/auth/login','POST',{'username':names[1],'password':password});assert s==200 and login2['collectionId']==login['collectionId']
   assert a.request('api/auth/me')[0]==200
   assert a.request('api/collection')[1]['items']==[]
+  legacy_salt=secrets.token_bytes(16);legacy_digest=hashlib.pbkdf2_hmac('sha256',password.encode(),legacy_salt,310000,32)
+  legacy_hash='pbkdf2$310000$'+base64.b64encode(legacy_salt).decode()+'$'+base64.b64encode(legacy_digest).decode()
+  sql(f"UPDATE users SET password_hash={q(legacy_hash)} WHERE id={q(user1)};")
+  try:
+   status,legacy_body,_=client().request('api/auth/login','POST',{'username':names[0],'password':password})
+   assert status==401 and legacy_body.get('error')=='Incorrect username or password',f'Unsupported 310,000-iteration legacy hash must fail cleanly, got {status}: {legacy_body}'
+  finally:
+   sql(f"UPDATE users SET password_hash={q(hashed)} WHERE id={q(user1)};")
   legacy='tcgdex:en:legacy-'+uuid.uuid4().hex; native='cardcorpus:english/test-set:'+uuid.uuid4().hex
   a.request('api/collection','POST',{'cardId':legacy,'variantId':'holo','status':'Owned','quantity':4})
   remap=a.request('api/collection/remap','POST',{'mappings':[{'oldId':legacy,'newId':native}]})
@@ -78,7 +90,7 @@ def main():
   assert len(a.request('api/collection')[1]['items'])==1
   a.request('api/auth/logout','POST',{})
   assert a.request('api/collection')[0]==401
-  print('PASS: authentication, protected reads, shared two-user collection, catalogue refresh ownership preservation, legacy ID remapping without loss or collision overwrite, statuses, quantities, import, custom-card CRUD, deletion, logout')
+  print('PASS: Worker-compatible password hashes, graceful 310,000-iteration legacy rejection, secure session cookies, authentication, protected reads, shared two-user collection, catalogue refresh ownership preservation, legacy ID remapping without loss or collision overwrite, statuses, quantities, import, custom-card CRUD, deletion, logout')
  finally:
   sql(f"DELETE FROM collections WHERE id={q(collection)}; DELETE FROM users WHERE id IN ({q(user1)},{q(user2)});")
 if __name__=='__main__':main()
