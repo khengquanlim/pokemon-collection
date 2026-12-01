@@ -81,6 +81,10 @@ test('desktop search, related printings, images, ownership and rarity/language f
   await page.getByRole('button', { name: 'Filters' }).click();
   await page.locator('.filters label').filter({ hasText: 'Language' }).locator('select').selectOption('JP');
   await page.getByLabel('Rarity').selectOption({ label: 'Promo' });
+  await expect(page.locator('.completion')).toHaveCount(0);
+  await page.getByLabel('Expansion').selectOption({ index: 1 });
+  await expect(page.locator('.completion')).toBeVisible();
+  await page.getByLabel('Expansion').selectOption('All expansions');
   const filtered = page.locator('article.card');
   await expect.poll(() => filtered.count()).toBeGreaterThan(0);
   for (const text of await filtered.allTextContents()) {
@@ -101,6 +105,10 @@ test('mobile layout keeps two image cards readable and controls on screen', asyn
   await expect.poll(() => cards.locator('img').evaluateAll(images =>
     images.filter(image => (image as HTMLImageElement).naturalWidth > 0).length,
   ), { timeout: 30_000 }).toBe(4);
+  await cards.first().click();
+  await expect(page.getByRole('dialog', { name: /card details/i })).toBeVisible();
+  await page.screenshot({ path: path.join(screenshots, 'mobile-card-detail.png') });
+  await page.getByRole('button', { name: 'Close details' }).click();
   await page.screenshot({ path: path.join(screenshots, 'mobile-related-printings.png'), fullPage: true });
   const geometry = await page.evaluate(() => ({
     viewport: window.innerWidth,
@@ -112,6 +120,7 @@ test('mobile layout keeps two image cards readable and controls on screen', asyn
   expect(geometry.cardWidth).toBeGreaterThan(150);
   expect(geometry.gridColumns.split(' ').length).toBe(2);
   await page.getByRole('button', { name: 'Filters' }).click();
+  await page.screenshot({ path: path.join(screenshots, 'mobile-filter.png') });
   const languageFilter = page.locator('.filters label').filter({ hasText: 'Language' }).locator('select');
   await expect(languageFilter).toBeVisible();
   expect((await languageFilter.boundingBox())!.x).toBeGreaterThanOrEqual(0);
@@ -149,6 +158,7 @@ test('binder layout stays readable without horizontal overflow from phone to wid
 test('settings has no stray plus markers and manual registration is collapsed', async ({ page }) => {
   await openSharedCollection(page);
   await page.getByRole('button', { name: 'Settings' }).click();
+  await page.screenshot({ path: path.join('.cache/playwright', 'settings.png') });
   await expect(page.getByText('Register a missing card')).toBeVisible();
   await expect(page.locator('.manualSection')).not.toHaveAttribute('open', '');
   await expect(page.locator('.settings')).not.toContainText(/^\+/m);
@@ -173,7 +183,7 @@ test('detail modal fits mobile viewport, supports preview and related-printing n
   await page.getByRole('button', { name: 'Close preview' }).click();
   await modal.getByRole('button', { name: /133\/176/ }).click();
   await expect(modal.getByRole('heading', { name: 'Eevee' })).toBeVisible();
-  await expect(modal.locator('.details').getByText('133/176', { exact: true })).toBeVisible();
+  await expect(modal.locator('.details > p').filter({ hasText: '133/176' })).toBeVisible();
   await page.getByRole('button', { name: 'Close details' }).click();
   await expect(page.locator('article.card')).toHaveCount(4);
 });

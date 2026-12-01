@@ -59,7 +59,25 @@ main{max-width:1680px;padding-inline:32px}
 .imagePreview{position:fixed;inset:0;z-index:10;background:#12131aef;display:grid;place-items:center;padding:24px;cursor:zoom-out}
 .imagePreview img{width:100%;height:100%;object-fit:contain}
 .imagePreview .close{z-index:1;right:16px;top:16px;width:44px;height:44px}
+.details{display:flex;flex-direction:column}
+.ownershipPanel{order:4}
+.relatedHeading{order:7}
+.relatedPrintings{order:8;display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity}
+.relatedPrintings .printing{display:flex;flex:0 0 124px;width:124px;min-height:0;flex-direction:column;align-items:stretch;gap:6px;padding:7px;scroll-snap-align:start}
+.relatedPrintings .printingThumb{width:100%;height:auto;aspect-ratio:5 / 7;flex-basis:auto}
+.relatedPrintings .printing>span:last-of-type{display:grid;gap:2px}
+.relatedPrintings .printing>span>b{font-size:10px}
+.relatedPrintings .printing>span>strong{font-size:11px;color:#444854}
+.relatedPrintings .printing small{font-size:9px}
+.relatedPrintings .selectedPrinting{border-color:#e77467;background:#fff7f4;box-shadow:inset 0 0 0 1px #e77467}
+.relatedPrintings .selectedPrinting:after{content:'Selected';font-size:8px;color:#d65e52;font-weight:700}
+.orderedNote{background:#eef1ff;color:#5d68a9}
+.ownershipPanel h4{margin-top:16px}
 @media(min-width:1500px){.grid:not(.list){grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:900px){main{padding-inline:24px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.photo{height:auto;aspect-ratio:5 / 7}}
 @media(max-width:600px){main{padding-inline:12px}header{height:56px}.pageHead{padding:12px 0}.toolbar{position:sticky;top:0;z-index:4;background:#f7f8fc;padding:6px 0}.languageQuick{position:sticky;top:56px;z-index:4;background:#f7f8fc;margin:0;padding:4px 0 6px}.languageQuick button{min-height:34px;min-width:45px}.viewToggle{display:flex;padding:3px}.viewToggle button{width:27px;height:28px}.filterBtn{padding:0 9px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.photo{height:auto;aspect-ratio:5 / 7;padding:3px}.cardMeta{min-height:44px;padding:8px 7px 3px}.cardMeta h3{font-size:11px}.rarity{font-size:8px;padding:3px 4px;max-width:42%}.cardFoot{padding:1px 7px 8px;min-height:33px}.cardFoot span{font-size:9px}.cardFoot b{font-size:10px}.quick{width:30px;height:30px;right:6px;bottom:6px}.langBadge{top:6px;left:6px;padding:3px 5px}.ownMark{top:6px;right:6px;width:20px;height:20px}.exclusiveTag{bottom:6px;left:6px;font-size:8px}.results{display:block;font-size:10px;white-space:nowrap}.subbar{overflow:visible;gap:8px}.chips{gap:2px}.chip{font-size:10px;padding:6px}.scrim{padding:0;display:block}.modal{width:100%;height:100dvh;max-height:100dvh;border-radius:0;padding:48px 14px 18px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;overscroll-behavior:contain}.detailImageButton{width:min(58vw,220px);flex:0 0 auto;margin:0 auto}.detailImage{width:100%;height:auto;max-height:34dvh;aspect-ratio:5 / 7}.details{padding:2px 0 20px}.details h2{font-size:20px;margin:5px 0}.details h4{margin:16px 0 8px}.printing{min-height:78px}.printingThumb{width:48px;height:64px;flex-basis:48px}.statusActions{gap:5px}.statusActions button{padding:7px 4px;font-size:10px}.quantity{gap:8px}.filters{max-height:45vh;overflow:auto}.settings{padding:16px}.settingsActions button,.fileButton{min-height:40px}.manualForm{grid-template-columns:1fr 1fr}.imagePreview{padding:12px}.imagePreview img{max-height:90dvh}}
+.subbar{min-width:0}.subbarControls{display:flex;align-items:center;gap:12px;min-width:0}.sortControl{display:flex;align-items:center;gap:6px;color:#9296a2;font-size:10px;white-space:nowrap}.sortControl select{border:1px solid #e8e9ef;border-radius:5px;background:#fff;color:#5d616d;padding:6px 20px 6px 7px;font-size:10px;max-width:150px}
+@media(max-width:600px){.subbar{flex-wrap:wrap}.subbarControls{width:100%;justify-content:space-between}.sortControl{flex:1}.sortControl select{max-width:none;flex:1}.chips{max-width:100%;overflow-x:auto;padding-bottom:2px}.chips .chip{flex:0 0 auto}}
+html,body{overflow-x:hidden}
 @media(max-width:370px){main{padding-inline:8px}.grid{gap:7px}.cardMeta h3{font-size:10px}.subbar{align-items:flex-start}.chips .chip{font-size:9px;padding-inline:4px}.results{font-size:9px}}
+.subbar,.subbarControls{overflow:hidden}

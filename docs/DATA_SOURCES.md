@@ -15,13 +15,13 @@ Counts below are exact values from `public/catalogue/manifest.json`:
 | Language | Physical cards | Card image IDs | Coverage |
 | --- | ---: | ---: | ---: |
 | English | 25,320 | 25,313 | 99.97% |
-| Japanese | 28,350 | 28,199 | 99.47% |
+| Japanese | 28,464 | 28,312 | 99.47% |
 | Traditional Chinese | 15,112 | 14,020 | 92.77% |
 | Simplified Chinese | 13,472 | 13,472 | 100.00% |
 
-The user-reported previous TCGdex catalogue had EN 23,912 / 21,991 images, JP 13,158 / 3,884, ZH-TW 7,437 / 2,147, and ZH-CN 877 / 0. The current dataset contains 82,254 physical cards and image IDs for 81,004. These are source-card counts, not unique artwork counts.
+The user-reported previous TCGdex catalogue had EN 23,912 / 21,991 images, JP 13,158 / 3,884, ZH-TW 7,437 / 2,147, and ZH-CN 877 / 0. The current dataset contains 82,368 physical cards and image IDs for 81,117. These are source-card counts, not unique artwork counts.
 
-The initial search shards total 43,082,580 bytes uncompressed across all four languages. They are split into 26 individual shards; the largest is about 3.2 MB. Lazy per-set physical detail files bring the generated catalogue assets to about 165.2 MB across 1,079 files; the largest file is 2,022,752 bytes. No card images are copied into the repository.
+The packed global search index is 25,924,023 bytes uncompressed across 12 array shards and is loaded independently from the legacy language shards. The generated catalogue assets remain split below the Workers Static Assets per-file limit; lazy per-set physical detail files contain 120,438 native physical variants. No card images are copied into the repository.
 
 ## Image references and use terms
 
@@ -39,7 +39,7 @@ CardCorpus documents `counterparts`, `reprints`, `reprintOf` and `parallels` in 
 
 CardCorpus confirms Eevee 243/SM-P and 295/SM-P in `japanese/sun-moon-promos`, English SM184 in `english/sm-black-star-promos`, and Traditional Chinese 133/176 in `zh-hant/gx-starter-deck-dreams-come-true-collection` all point to painting `eevee-qqhs`. All four have their own language-specific image IDs. The first two are distinct Japanese cards in the source; their distribution/variant metadata is retained.
 
-No language-exclusive cards are currently tagged. CardCorpus provides positive counterpart/painting relationships, but absence from the four app catalogs does not prove global exclusivity: the dataset also covers other physical languages and does not provide a per-printing global negative-confirmation field for this application. The small existing EN Exclusive, JP Exclusive and CN Exclusive filters therefore remain available for future evidence-backed curation, while current unconfirmed records stay `Unverified`.
+The importer classifies 1,232 cards in 762 artwork groups as EN Exclusive, JP Exclusive or CN Exclusive when their native painting group appears in only one supported language category. This means exclusive within the current supported catalogue, not a worldwide guarantee. Cards without a native painting group, or groups with incomplete/ambiguous relationships, remain `Unverified`.
 
 ## Previous-source ID migration
 

@@ -7,6 +7,9 @@ const json = (body: unknown, statusOrInit: number | ResponseInit = 200, headers:
  return new Response(JSON.stringify(body), { ...init, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options':'nosniff', 'referrer-policy':'strict-origin-when-cross-origin', 'x-frame-options':'DENY', 'permissions-policy':'camera=(), microphone=(), geolocation=()', ...(init.headers||{}) } });
 };
 const enc = new TextEncoder();
+const SUPPORTED_LANGUAGES = new Set(['EN','JP','ZH-CN','ZH-TW']);
+function validImageUrl(value: unknown) { if (!value) return true; try { const url = new URL(String(value)); return url.protocol === 'https:' && String(value).length <= 1000; } catch { return false; } }
+function validCustomPayload(body: any) { return !!body && typeof body === 'object' && !Array.isArray(body) && typeof body.name === 'string' && body.name.trim().length > 0 && body.name.length <= 160 && SUPPORTED_LANGUAGES.has(String(body.lang)) && (!body.collectorNumber || String(body.collectorNumber).length <= 120) && (!body.englishName || String(body.englishName).length <= 160) && (!body.setName || String(body.setName).length <= 200) && (!body.rarity || String(body.rarity).length <= 120) && validImageUrl(body.imageUrl) && JSON.stringify(body).length <= 20_000; }
 const bytesToHex = (b: ArrayBuffer) => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 async function digest(value: string) { return bytesToHex(await crypto.subtle.digest('SHA-256', enc.encode(value))); }
 async function userFor(request: Request, env: Env) {
@@ -24,6 +27,8 @@ async function authorized(request:Request,env:Env){
 }
 export async function handleApiRequest(request: Request, env: Env): Promise<Response> {
  const url = new URL(request.url), path = url.pathname.replace(/^\/api\/?/, '');
+ const declaredLength = Number(request.headers.get('content-length') || 0);
+ if (['POST','PATCH','PUT'].includes(request.method) && Number.isFinite(declaredLength) && declaredLength > 1_000_000) return json({error:'Request payload is too large'},413);
  if (path === 'health' && request.method === 'GET') return json({ok:true});
  if(path==='auth/login'&&(request.headers.get('Sec-Fetch-Site')==='cross-site'||(request.headers.get('Origin')&&new URL(request.headers.get('Origin')!).host!==url.host)))return json({error:'Cross-site request blocked'},403);
  if (path === 'auth/login' && request.method === 'POST') {
@@ -151,14 +156,14 @@ export async function handleApiRequest(request: Request, env: Env): Promise<Resp
  if(path==='custom-cards'&&request.method==='POST'){
   let body:any;try{body=await request.json()}catch{return json({error:'Invalid JSON'},400)}
   const id=`custom:${crypto.randomUUID()}`;
-  if(!body?.name||!body?.lang||String(body.name).length>160)return json({error:'Name and language are required'},400);
+  if(!validCustomPayload(body))return json({error:'Invalid custom card. Check the language, required fields, lengths and image URL.'},400);
   await env.DB.prepare('INSERT INTO custom_cards(id,collection_id,payload,created_by) VALUES(?,?,?,?)').bind(id,user.collection_id,JSON.stringify(body),user.id).run();
   return json({id,...body},201);
  }
  if(path.startsWith('custom-cards/')&&request.method==='PATCH'){
   const id=decodeURIComponent(path.slice('custom-cards/'.length));let body:any;try{body=await request.json()}catch{return json({error:'Invalid JSON'},400)}
   const existing=await env.DB.prepare('SELECT payload FROM custom_cards WHERE id=? AND collection_id=?').bind(id,user.collection_id).first<{payload:string}>();if(!existing)return json({error:'Custom card not found'},404);
-  const payload={...JSON.parse(existing.payload),...body};if(!payload.name||String(payload.name).length>160)return json({error:'Invalid card name'},400);
+  const payload={...JSON.parse(existing.payload),...body};if(!validCustomPayload(payload))return json({error:'Invalid custom card. Check the language, required fields, lengths and image URL.'},400);
   await env.DB.prepare('UPDATE custom_cards SET payload=? WHERE id=? AND collection_id=?').bind(JSON.stringify(payload),id,user.collection_id).run();return json({id,...payload});
  }
  if(path.startsWith('custom-cards/')&&request.method==='DELETE'){

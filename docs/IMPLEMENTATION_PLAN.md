@@ -1,5 +1,16 @@
 # Persistent implementation checklist
 
+## UI/UX refinement
+
+- [x] Reorder card detail ownership actions before related printings.
+- [x] Display complete aspect-ratio related-printing thumbnails with language, collector ID, ownership and selected state.
+- [x] Keep mobile explorer at two columns with compact search, language shortcuts and advanced filters.
+- [x] Remove visible placeholder separators and use standard UTF-8 punctuation/icons in collection-facing labels.
+- [x] Keep expansion completion hidden until an expansion is selected and count only physical Owned records.
+- [x] Label equivalent-artwork ownership separately from exact physical-printing ownership, including language and ordered state.
+- [x] Default active searches to relevance while retaining explicit sort overrides and limit initial card rendering to 80 records.
+- [x] Capture viewport-sized mobile, desktop, detail, filter and settings screenshots for review.
+
 This checklist records the current repository state. External production account setup remains separate from code readiness.
 
 ## Card catalogue migration
@@ -13,8 +24,9 @@ This checklist records the current repository state. External production account
 - [x] Preserve manual printing entries as correction inputs, without duplicate physical cards or third-party image URLs.
 - [x] Migrate 32,084 prior catalogue/manual IDs; publish 13,300 unresolved IDs without deleting corresponding D1 rows. Authenticated remaps preserve existing rows when a destination collision exists.
 - [x] Generate Cloudflare Workers Static Assets-safe search shards; largest generated asset is below 3 MiB and set detail files load lazily.
+- [x] Generate a packed global all-language search index and progressively load/cache its shards without restricting search to the selected language.
 - [x] Attribute CardCorpus CC BY 4.0 metadata; document that CardCorpus images are copyrighted separately and accessed remotely only.
-- [x] Use simple exclusivity tags/filters but classify no cards exclusive without positive global evidence; document this limitation.
+- [x] Classify catalogue-scoped EN/JP/CN exclusivity from native painting groups and reevaluate it during every import; retain `Unverified` for unmatched groups.
 - [ ] Confirm no collection-owned TCGdex IDs remain after the first authenticated production migration and review unresolved IDs with the collection owners.
 
 ## Application features
@@ -23,6 +35,7 @@ This checklist records the current repository state. External production account
 - [x] Owned, Ordered/Pending Arrival and Wishlist statuses, quantities, shared D1 collection and duplicate purchase indicators.
 - [x] Username/password authentication, two shared users, secure sessions, protected collection/custom-card routes and provisioning flow.
 - [x] Manual cards, collection import/export, physical variants, IndexedDB catalogue/ownership cache, offline stale-data state and PWA shell.
+- [x] Add sorting, artwork grouping, hide-owned modes, variant-aware completion and schema-versioned backup snapshots with available variant metadata.
 - [x] Keep camera identification optional and outside catalogue migration scope.
 
 ## Sync and deployment
@@ -36,6 +49,7 @@ This checklist records the current repository state. External production account
 
 - [x] Catalogue integration tests validate all four actual CardCorpus languages, image IDs/coverage, real Eevee painting relationships, cross-language coverage, variants, attribution terms, Workers Static Assets file limits and ownership migration accounting.
 - [x] Representative remote image probes validate actual AVIF response MIME/signatures.
-- [x] Run the production build, Worker TypeScript check, browser tests at seven widths, catalogue unit tests and two-session local D1 integration on the Workers runtime; all passed in this work session.
+- [x] Run the production build, Worker TypeScript check, browser tests at seven widths and catalogue unit tests.
+- [ ] Complete the two-session local D1 integration with a fixture-only catalogue path; the current live-refresh test can stall while downloading CardCorpus data.
 - [x] Replace Pages Functions with a native Workers API entry point, preserve SPA/static asset behavior, D1 binding and security/cache headers, and run browser/API tests through `wrangler dev`.
 - [ ] Verify the first authenticated ownership remap in production and review any collision count before closing the migration.

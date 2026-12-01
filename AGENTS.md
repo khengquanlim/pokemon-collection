@@ -19,6 +19,8 @@ Maintain Cardfolio as a private, shared Pokémon TCG physical collection tracker
 - CardCorpus is the single catalogue source of truth. Import only the physical EN, JP, ZH-TW and ZH-CN records from its English, Japanese, zh-hant and zh-hans catalogs. Use its opaque stable set/card IDs, native painting IDs, counterpart/reprint relationships and variant IDs; do not maintain a TCGdex hybrid or infer artwork from name/species/illustrator.
 - CardCorpus metadata is CC BY 4.0 and needs visible attribution. Card images are separate copyrighted assets, not granted by the metadata license. Use only the documented remote image URL template, do not mirror images, and do not mix another language's image into a physical printing.
 - Document the exact source counts, image ID coverage, tested URL results, variant coverage, relationship counts and Cloudflare asset sizes from the generated manifest. Catalogue output is sharded below Workers Static Assets' per-file limit and physical variants load lazily by set.
+- The generated `searchIndex` is the compact all-language startup index; preserve its fixed array field order and keep physical variant metadata in lazy detail files. The frontend may progressively load and cache search shards, but exact collector searches must remain global.
+- Exclusivity labels are catalogue-scoped evidence: classify only native painting groups present in one supported EN, JP or CN category, and keep incomplete/unmatched groups `Unverified`. Reevaluate labels on every catalogue regeneration.
 - Eevee representative mapping: 243/SM-P, 295/SM-P, English SM184 and Traditional Chinese 133/176 use CardCorpus painting `eevee-qqhs`; preserve all native printings and variants.
 
 ## Collection and security
@@ -27,6 +29,7 @@ Maintain Cardfolio as a private, shared Pokémon TCG physical collection tracker
 - Use salted PBKDF2-SHA-256 password hashes at exactly 100,000 iterations (Cloudflare Workers Web Crypto limit), cryptographically random opaque session tokens, hashed server-side session storage, HTTP-only Secure SameSite cookies, expiry, login rate limiting, parameterized SQL, authorization on every mutation, and same-origin/CSRF protections. Unsupported stored hash parameters must fail authentication safely without a 500.
 - Do not use localStorage as ownership authority. IndexedDB may cache the catalogue and last known ownership, which must be marked stale offline. Disable mutations offline.
 - Catalogue synchronization must never delete user data. Validate all source indexes, set pointers, generated IDs and files before atomically replacing the prior catalogue. Keep the legacy ownership ID migration map and unresolved ID list; only remap a D1 row when its destination key is unoccupied. Never drop unresolved or colliding ownership. Imports must validate and deduplicate. Collection backup should preserve stable printing and variant IDs plus metadata snapshots.
+- JSON collection backups use schema version 2 and should preserve unresolved rows, custom cards, ownership timestamps and available variant metadata. Imports must remain backward-compatible with the previous `items` format.
 
 ## UX requirements
 - Routes: `/login`, `/`, `/collection`, `/settings`; post-login opens the explorer.

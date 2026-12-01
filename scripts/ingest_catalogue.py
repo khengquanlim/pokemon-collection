@@ -194,6 +194,27 @@ def apply_manual_metadata(records: list[dict], card_id_aliases: dict[str, dict])
                 target["exclusivityProvenance"] = rule.get("provenance", "reviewed manual mapping")
 
 
+def classify_exclusivity(records: list[dict]):
+    """Classify only artwork groups with a native painting and one supported language.
+
+    This is deliberately scoped to the catalogue's four physical languages. A missing
+    source record is not treated as proof of worldwide exclusivity.
+    """
+    groups = {}
+    labels = {"EN": "EN Exclusive", "JP": "JP Exclusive", "ZH-TW": "CN Exclusive", "ZH-CN": "CN Exclusive"}
+    for card in records:
+        group_id = card.get("artworkGroupId")
+        if group_id:
+            groups.setdefault(group_id, set()).add(card.get("lang"))
+    for card in records:
+        group_id = card.get("artworkGroupId")
+        languages = groups.get(group_id, set())
+        categories = {labels[lang] for lang in languages if lang in labels}
+        if len(categories) == 1 and card.get("exclusivity") == "Unverified":
+            card["exclusivity"] = next(iter(categories))
+            card["exclusivityProvenance"] = "CardCorpus native painting coverage within supported EN, JP and CN catalogues"
+
+
 def build_catalogue(refresh: bool, workers: int):
     index = cached_json("index", "index.json", refresh)
     catalogs = {str(c.get("id")): c for c in index.get("catalogs", []) if isinstance(c, dict)}
@@ -279,6 +300,7 @@ def build_catalogue(refresh: bool, workers: int):
     for records in all_records.values():
         apply_manual_metadata(records, alias_by_old_id)
     all_cards = [card for records in all_records.values() for card in records]
+    classify_exclusivity(all_cards)
     old_id_map = {}
     manual = read_json(ROOT / "data" / "manual-printings.json", []) or []
     for old in manual:
@@ -347,8 +369,25 @@ def build_catalogue(refresh: bool, workers: int):
                 "sha256": hashlib.sha256(index_bytes).hexdigest(), "bytes": len(index_bytes),
                 "detailFiles": detail_files, "detailFileHashes": detail_hashes,
                 "sets": len({card["setId"] for card in records}),
+                "variantCount": sum(len(card.get("variants") or []) for card in records),
                 "rarityCoverage": rarity_counts,
             }
+        search_fields = ("id", "lang", "name", "englishName", "englishNames", "collectorNumber",
+                         "collectorIdentifiers", "setId", "setName", "series", "releaseDate", "rarity",
+                         "imageId", "artworkGroupId", "exclusivity", "defaultVariantCollectionId")
+        search_records = [[card.get(key) for key in search_fields]
+                          for card in sorted(all_cards, key=lambda c: (c["setName"].casefold(), c["collectorNumber"].casefold(), c["id"]))]
+        search_chunks = []
+        for offset in range(0, len(search_records), 7000):
+            chunk = search_records[offset:offset + 7000]
+            encoded = json.dumps(chunk, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+            filename = f"search-{offset // 7000:03d}.json"
+            (temp_dir / filename).write_bytes(encoded)
+            search_chunks.append({"file": f"/catalogue/{filename}", "count": len(chunk), "bytes": len(encoded),
+                                  "sha256": hashlib.sha256(encoded).hexdigest()})
+        manifest["searchIndex"] = {"format": "cardcorpus-array-v1", "fields": list(search_fields),
+                                    "files": search_chunks, "count": len(search_records),
+                                    "bytes": sum(part["bytes"] for part in search_chunks)}
         paintings = {}
         for card in all_cards:
             gid = card.get("artworkGroupId")
@@ -359,7 +398,8 @@ def build_catalogue(refresh: bool, workers: int):
             "verifiedArtworkGroups": len(paintings), "crossLanguageArtworkGroups": len(cross),
             "cardsInCrossLanguageArtworkGroups": sum(len(group) for group in cross),
             "verifiedLanguageExclusiveCards": sum(c.get("exclusivity") in {"EN Exclusive", "JP Exclusive", "CN Exclusive"} for c in all_cards),
-            "exclusiveClassificationLimitation": "No exclusivity is inferred from absence in these four language catalogues; no native global negative-confirmation field is supplied.",
+            "exclusiveArtworkGroups": len({c.get("artworkGroupId") for c in all_cards if c.get("exclusivity") in {"EN Exclusive", "JP Exclusive", "CN Exclusive"}}),
+            "exclusiveClassificationLimitation": "Exclusivity means the artwork appears in only one supported EN, JP or CN language category in the current CardCorpus catalogue; it is not a worldwide guarantee.",
             "artworkRelationshipSource": "CardCorpus native painting pointers (CC BY 4.0)",
         }
         legacy_ids = set(prior_id_map) | prior_unresolved | set(old_id_map)
@@ -373,6 +413,7 @@ def build_catalogue(refresh: bool, workers: int):
         mapping_bytes = json.dumps(old_id_map, separators=(",", ":")).encode("utf-8")
         unresolved_bytes = json.dumps(unresolved_ids, separators=(",", ":")).encode("utf-8")
         all_hashes = "".join(manifest["languages"][l]["sha256"] for l in LANGS)
+        all_hashes += "".join(part["sha256"] for part in manifest["searchIndex"]["files"])
         all_hashes += "".join(manifest["languages"][l]["detailFileHashes"][set_id]
                                for l in LANGS for set_id in sorted(manifest["languages"][l]["detailFileHashes"]))
         version_material = all_hashes + hashlib.sha256(mapping_bytes).hexdigest() + hashlib.sha256(unresolved_bytes).hexdigest() + str(pictures.get("sized", ""))
@@ -387,6 +428,11 @@ def build_catalogue(refresh: bool, workers: int):
             expected = len(all_records[lang])
             if len(reread) != expected or len({x["id"] for x in reread}) != len(reread):
                 raise RuntimeError(f"Generated validation failed for {lang}: {len(reread)} records, expected {expected}")
+        for part in manifest["searchIndex"]["files"]:
+            path = temp_dir / pathlib.PurePosixPath(part["file"]).name
+            data = path.read_bytes()
+            if len(data) != part["bytes"] or len(json.loads(data)) != part["count"] or len(data) > 24 * 1024 * 1024:
+                raise RuntimeError(f"Generated search index validation failed: {part['file']}")
         had_catalogue = OUT.exists()
         if had_catalogue:
             OUT.replace(backup)

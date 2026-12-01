@@ -2,14 +2,16 @@
 
 CardCorpus API v1 is the only catalogue source of truth. `python scripts/ingest_catalogue.py` fetches the official index, catalog card indexes and full set files for English (`en`), Japanese (`ja`), Traditional Chinese (`zh-hant`) and Simplified Chinese (`zh-hans`). The manifest in `public/catalogue/manifest.json` records source counts, image coverage, checksums, shard sizes, detail partitions, artwork coverage and ownership ID migration coverage.
 
-Each language search shard contains compact physical card records with:
+The manifest's `searchIndex` contains packed array records for the global browse/search index. Its fixed field order is recorded in the manifest, allowing all-language collector-number search without downloading every language index separately. Legacy language shards remain generated for compatibility and validation.
+
+Each search record contains compact physical card fields with:
 
 - `id`: `cardcorpus:{native set id}:{native card id}`. CardCorpus treats both parts as stable opaque IDs.
 - `lang`, printed and English names, printed collector number and accepted printed identifiers.
 - Native set ID/name, series, release date and rarity.
 - `imageId`: CardCorpus's image identifier. The frontend builds the documented 240/960 AVIF URL from `pictureUrlTemplate` in the manifest.
 - `artworkGroupId`: `cardcorpus-painting:{native painting id}` where the source supplies a painting pointer.
-- `exclusivity`: unknown unless explicitly verified; no absence-based exclusive label is generated.
+- `exclusivity`: `Unverified`, `EN Exclusive`, `JP Exclusive` or `CN Exclusive`. Exclusive means only one supported language category is present in the current catalogue; it is not a worldwide guarantee.
 
 Physical variant arrays are in lazy per-set files. Each detail row retains the CardCorpus variant IDs, names, roles, finishes, editions, stamps and other supplied variant metadata. The search catalogue is sharded to keep individual assets comfortably below Cloudflare Workers Static Assets' 25 MiB file limit. Ownership remains in D1 and is not embedded in catalogue assets.
 

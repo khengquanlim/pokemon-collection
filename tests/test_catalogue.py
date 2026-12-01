@@ -70,9 +70,23 @@ class CardCorpusCatalogueTests(unittest.TestCase):
         self.assertGreater(coverage["crossLanguageArtworkGroups"], 19000)
         self.assertGreater(coverage["cardsInCrossLanguageArtworkGroups"], 78000)
         self.assertEqual(coverage["artworkRelationshipSource"], "CardCorpus native painting pointers (CC BY 4.0)")
-        self.assertEqual(coverage["verifiedLanguageExclusiveCards"], 0)
-        self.assertIn("No exclusivity is inferred", coverage["exclusiveClassificationLimitation"])
-        self.assertTrue(all(card["exclusivity"] == "Unverified" for cards in self.cards.values() for card in cards))
+        self.assertGreater(coverage["verifiedLanguageExclusiveCards"], 0)
+        self.assertGreater(coverage["exclusiveArtworkGroups"], 0)
+        self.assertIn("current CardCorpus catalogue", coverage["exclusiveClassificationLimitation"])
+        self.assertTrue(all(card["exclusivity"] in {"Unverified", "EN Exclusive", "JP Exclusive", "CN Exclusive"}
+                            for cards in self.cards.values() for card in cards))
+
+    def test_packed_global_search_index_covers_all_cards(self):
+        search = self.manifest["searchIndex"]
+        self.assertEqual(search["format"], "cardcorpus-array-v1")
+        self.assertEqual(search["count"], sum(self.manifest["languages"][lang]["count"] for lang in self.manifest["languages"]))
+        self.assertEqual(len(search["fields"]), 16)
+        self.assertLess(search["bytes"], 30 * 1024 * 1024)
+        for part in search["files"]:
+            path = OUT / pathlib.Path(part["file"]).name
+            rows = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(len(rows), part["count"])
+            self.assertTrue(all(len(row) == len(search["fields"]) for row in rows))
 
     def test_native_physical_variants_are_present_in_lazy_set_partitions(self):
         japanese = next(c for c in self.cards["ja"] if c["collectorNumber"] == "243/SM-P")
