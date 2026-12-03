@@ -2,8 +2,8 @@
   "source": "CardCorpus API v1",
   "sourceLicense": "CardCorpus dataset metadata CC BY 4.0",
   "imageTerms": "Images are hosted remote AVIF assets; image copyright remains with respective owners. Not mirrored.",
-  "catalogueVersion": "24d10a2e131c3878",
-  "generatedAt": "2026-12-01T19:11:58.434741+00:00",
+  "catalogueVersion": "ff3afa45615ddc98",
+  "generatedAt": "2026-12-03T00:24:20.691210+00:00",
   "languages": {
     "en": {
       "file": "/catalogue/en-000.json",
@@ -519,7 +519,7 @@
         "english/bw-black-star-promos": "80415b3989206470d80f40089c57e891b54a25e7c6a9bafbef26a9a8a92c7d83",
         "english/bw-trainer-kit-excadrill": "ae53f2d27795a2c7acef477cc144f4369043f6d0bcde22e32ac7329b73e76dda",
         "english/bw-trainer-kit-zoroark": "eeb10008742a96b6cc1f8457d7acbe25f81f4e33e61960e18abdf71f84964b68",
-        "english/call-of-legends": "b78791a1cca9ad0a023ef2148546d34a6bd0c0951803b49813f2948084a08bbc",
+        "english/call-of-legends": "4d677e28b09c240c9203eb4afb20d615230c70a0611fe5b6ca59dda5f80c5487",
         "english/celebrations": "c7c50878f936189a767f2e8ca3b9fc014eda6236afb5480185238e59639faac3",
         "english/celestial-storm": "1e84f95d9aaf67bd216b1743b4b9fbea760d7c67b42d262c310c2b96ad4fdf64",
         "english/champion-s-path": "0339eff28f2e242b7649fce5528abf81e9ff26ba1b62751baaee915067c26791",
@@ -695,7 +695,7 @@
         "english/supreme-victors": "ad9080aa806226c3115e2aa22dc0fc23ff8f49665cf26ffc4abb9d85dabb161b",
         "english/surging-sparks": "24debcfe6c682c5570557651f46e2d4a0b4f0497fcf2423622f7daa3c87840d8",
         "english/sv-black-star-promos": "881baa9f871c146bc656a131789feb1e0953f59dde9a99074cbad2357761473d",
-        "english/sword-shield": "496a6b4a3321843de96051ee6b5adcc9d6889d16e94bfca04176d20f63d99a5b",
+        "english/sword-shield": "5a3f85d0cd23603f4c3cffffc151beb69196bd9fc0824b0c9b035826f7ccb1f8",
         "english/swsh-black-star-promos": "5a6d0d274ab44489e99f863024fc6f8451885a73563294f71efe80c52fbcc0bb",
         "english/team-rocket": "82b0338f127a5648459b850beda977b5042522c33c72ae911bb56f4b9327e945",
         "english/team-up": "4acf2074325b20aa9c44057c188774990bcf4212fce839706d2e37c68f73be45",
@@ -862,8 +862,8 @@
         {
           "file": "/catalogue/ja-000.json",
           "count": 3500,
-          "bytes": 1838619,
-          "sha256": "87fb12334ac2e08b5ed8a2f3ce05580fe35cc90f8ed377eefefa5c7ab5e51ca9"
+          "bytes": 1838649,
+          "sha256": "ce9e407812240373d36f064a22d8bce8e0317743cf1de060315a1214693794d1"
         },
         {
           "file": "/catalogue/ja-001.json",
@@ -915,10 +915,10 @@
         }
       ],
       "count": 28464,
-      "imageRecords": 28312,
+      "imageRecords": 28313,
       "imageCoverage": 99.47,
-      "sha256": "d32be31710926ae6b0e451967bbbff382703bdc49d5ae2d9d916cdbe1a318f68",
-      "bytes": 15125641,
+      "sha256": "827a152c8d92b0b4e18b44b640a05733780113422fd5887d88b1c35728118a3f",
+      "bytes": 15125671,
       "detailFiles": {
         "japanese/2009-energies": "/catalogue/details/ja/569ca8550385f1a4a4b9.json",
         "japanese/25th-anniversary-collection": "/catalogue/details/ja/463a414615b4051c73b0.json",
@@ -1383,7 +1383,7 @@
         "japanese/adv-promos": "3dbe7a07b440430e2d0863ba25aabeb1c2f91207ec2766b1240fc6b40c6de758",
         "japanese/all-card-calendar-1998": "9a6864c336c18e26186be493aa24bc99a240eebce2b6486602e664a83090cd6c",
         "japanese/aqua-deck-kit": "8d89b3f811b1b2336281e3c38c69f077dd8611370ad4512c4adad5d20f94e0d8",
-        "japanese/aura-seeker": "a8d07099ee5f4878150ba62f71d9a0a58ead0325789a99a22c2902a0488e2c2e",
+        "japanese/aura-seeker": "ccbfb03211e9062bd04c1fafc67af6ff5bb5e3984892ef98609d1886cb9b25e9",
         "japanese/black-white-promos": "805b81aa23e4d9f1cddbde5c076102f454ecc7cbf72d0adc91f3acba25729c16",
         "japanese/black-deck-kit": "261d07a2a5d690d757b0a63f974b889661a01b405da18fac020ed412109ffa3f",
         "japanese/corocoro-comics": "d012c684ce69da314f97f0cebc0b81edfde1b6390dce07e398e0eedd6c6a9841",
@@ -1876,7 +1876,7 @@
         },
         "Art Rare (AR)": {
           "cards": 579,
-          "imageRecords": 578
+          "imageRecords": 579
         },
         "Special Art Rare (SAR)": {
           "cards": 277,
@@ -2915,8 +2915,8 @@
       {
         "file": "/catalogue/search-000.json",
         "count": 7000,
-        "bytes": 2272674,
-        "sha256": "27d1298fde830be539071e76b6c0f84e88d3a1902dc265c0618e3166beeb7d47"
+        "bytes": 2272704,
+        "sha256": "17640e2fabdeb97005e0ae6a18fdc9e4305be760f96facba13036fbd77f75a94"
       },
       {
         "file": "/catalogue/search-001.json",
@@ -2986,7 +2986,7 @@
       }
     ],
     "count": 82368,
-    "bytes": 25924023
+    "bytes": 25924053
   },
   "ownershipIdMigration": {
     "mappedLegacyIds": 32084,
