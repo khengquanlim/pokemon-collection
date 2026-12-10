@@ -2,8 +2,8 @@
   "source": "CardCorpus API v1",
   "sourceLicense": "CardCorpus dataset metadata CC BY 4.0",
   "imageTerms": "Images are hosted remote AVIF assets; image copyright remains with respective owners. Not mirrored.",
-  "catalogueVersion": "ff3afa45615ddc98",
-  "generatedAt": "2026-12-09T14:47:53.389510+00:00",
+  "catalogueVersion": "6c857c41a45a4546",
+  "generatedAt": "2026-12-10T16:49:26.637885+00:00",
   "languages": {
     "en": {
       "file": "/catalogue/en-000.json",
@@ -862,8 +862,8 @@
         {
           "file": "/catalogue/ja-000.json",
           "count": 3500,
-          "bytes": 1838649,
-          "sha256": "ce9e407812240373d36f064a22d8bce8e0317743cf1de060315a1214693794d1"
+          "bytes": 1841125,
+          "sha256": "df0d41e36031a2661080a6b486b3bcb6afad059e3d186240011883d83461257a"
         },
         {
           "file": "/catalogue/ja-001.json",
@@ -917,8 +917,8 @@
       "count": 28464,
       "imageRecords": 28313,
       "imageCoverage": 99.47,
-      "sha256": "827a152c8d92b0b4e18b44b640a05733780113422fd5887d88b1c35728118a3f",
-      "bytes": 15125671,
+      "sha256": "d18b12744150176f8b9ea3ef51351e4dbaa2d5b14b701777900f4afcf1f8749a",
+      "bytes": 15128147,
       "detailFiles": {
         "japanese/2009-energies": "/catalogue/details/ja/569ca8550385f1a4a4b9.json",
         "japanese/25th-anniversary-collection": "/catalogue/details/ja/463a414615b4051c73b0.json",
@@ -1383,7 +1383,7 @@
         "japanese/adv-promos": "3dbe7a07b440430e2d0863ba25aabeb1c2f91207ec2766b1240fc6b40c6de758",
         "japanese/all-card-calendar-1998": "9a6864c336c18e26186be493aa24bc99a240eebce2b6486602e664a83090cd6c",
         "japanese/aqua-deck-kit": "8d89b3f811b1b2336281e3c38c69f077dd8611370ad4512c4adad5d20f94e0d8",
-        "japanese/aura-seeker": "ccbfb03211e9062bd04c1fafc67af6ff5bb5e3984892ef98609d1886cb9b25e9",
+        "japanese/aura-seeker": "86eb8dbc28ea45eadaf8325b21b03ea9be4d7813e965b53d8585c4e835a93cc5",
         "japanese/black-white-promos": "805b81aa23e4d9f1cddbde5c076102f454ecc7cbf72d0adc91f3acba25729c16",
         "japanese/black-deck-kit": "261d07a2a5d690d757b0a63f974b889661a01b405da18fac020ed412109ffa3f",
         "japanese/corocoro-comics": "d012c684ce69da314f97f0cebc0b81edfde1b6390dce07e398e0eedd6c6a9841",
@@ -1985,8 +1985,8 @@
         {
           "file": "/catalogue/zh-tw-000.json",
           "count": 3500,
-          "bytes": 1846389,
-          "sha256": "637822ec3b200eb43f19753b5091e3d471211045fb9077a47a1494120efac030"
+          "bytes": 1846517,
+          "sha256": "afa059ef6f5e4f133d4295f8a34b2cc9578fc36ec438528374f874a2389b069f"
         },
         {
           "file": "/catalogue/zh-tw-001.json",
@@ -1997,27 +1997,27 @@
         {
           "file": "/catalogue/zh-tw-002.json",
           "count": 3500,
-          "bytes": 1818171,
-          "sha256": "74c7d84540cc137d1287b5aff2564c86a7e802c6527d7089b77d6cf7a1de9c19"
+          "bytes": 1815104,
+          "sha256": "a8c05fb36d7c336a24a83574b23b9168bf9f3df14a0cbdb9da484ee9dadd13f9"
         },
         {
           "file": "/catalogue/zh-tw-003.json",
           "count": 3500,
-          "bytes": 1809732,
-          "sha256": "08ebf4c28d5455434a85d9cee105afce5035555e3cae260fabb057d3cbe4cbb7"
+          "bytes": 1809212,
+          "sha256": "a5f832fdf10f35cdd0bfc55e863092ec0f2616163018b3ea1f0d45d69fb15400"
         },
         {
           "file": "/catalogue/zh-tw-004.json",
-          "count": 1112,
-          "bytes": 579767,
-          "sha256": "0e87eb68a64a8843ead63ae2c71e04056af82cdfb8a5d6c5cb2a2dfee0af9d80"
+          "count": 1190,
+          "bytes": 622388,
+          "sha256": "e7fb1e39a66d90296940fefebaaad5c3dc48851939ccd66bf670400770a024c6"
         }
       ],
-      "count": 15112,
-      "imageRecords": 14020,
-      "imageCoverage": 92.77,
-      "sha256": "eb586d599b61e836057bcee7a330f061eb9b6df9ab3937abf640e826d76dd321",
-      "bytes": 7885226,
+      "count": 15190,
+      "imageRecords": 14102,
+      "imageCoverage": 92.84,
+      "sha256": "a0e01a7583732f512594b5c74ac177da778cf8b8e7e7dc6251701565798f02a5",
+      "bytes": 7924388,
       "detailFiles": {
         "zh-hant/25th-anniversary-collection": "/catalogue/details/zh-tw/08a1d5730cfb95ecf4aa.json",
         "zh-hant/30th-celebration": "/catalogue/details/zh-tw/a088563d4d1270d15314.json",
@@ -2091,6 +2091,7 @@
         "zh-hant/future-flash": "/catalogue/details/zh-tw/84b5a8a9a83b9056bf21.json",
         "zh-hant/scarlet-ex": "/catalogue/details/zh-tw/5d1c86fbb657ef38d3fd.json",
         "zh-hant/paradise-dragona": "/catalogue/details/zh-tw/6122c0811751b2a5bc5a.json",
+        "zh-hant/aura-seeker": "/catalogue/details/zh-tw/12a80ac44296cb1acb96.json",
         "zh-hant/abyss-eye": "/catalogue/details/zh-tw/65270ec6f43b268e57ef.json",
         "zh-hant/black-bolt": "/catalogue/details/zh-tw/9bfb92a0f3531db05a86.json",
         "zh-hant/jet-black-spirit": "/catalogue/details/zh-tw/88d8db51e4b8db6a5d3c.json",
@@ -2158,7 +2159,7 @@
       },
       "detailFileHashes": {
         "zh-hant/25th-anniversary-collection": "5875b6cf36f1c0714dbba90dec90bfdc72f8c4594bd335b349ab86085a608c6e",
-        "zh-hant/30th-celebration": "5c67c2e44996e5c3ffbf1a4291cf2e0472d07b9b1099f0416463d7a02a0333e7",
+        "zh-hant/30th-celebration": "b1e9d7c0db287e07aab1d7da032de5f721e628f6511c1e9fe953722768b3d5c0",
         "zh-hant/ex-legend-maker": "f32c663677520f4d52dbe66d60cc84f87de0449c14669ad5601c038c4d727afb",
         "zh-hant/sv-ex-start-decks": "57b48cf3f3be3f2a9cd20f3da1dfe039630ef10a77238fba2c3481702a7917aa",
         "zh-hant/ex-start-deck-charizard": "77e9f318cbe5aa08bf6b0fdcccf862ecb6e3bec67dbd5b1fb52e785dfda71ced",
@@ -2229,6 +2230,7 @@
         "zh-hant/future-flash": "e69dd06f78c266c2e96c474d76e163d5a6da28b2c7c417743f609eb6d2391693",
         "zh-hant/scarlet-ex": "8d77afb10b766c731fb166d7ab03f07c16606fcbba6ab8f989dc306e87300093",
         "zh-hant/paradise-dragona": "96d75e7e3a373196a61cd8021b5c6bca961317efc5796577e21650c8bf0aadb9",
+        "zh-hant/aura-seeker": "30492620e36044fc28fc2e9e43488e52e477ebe54c892108b43187eaa87bd6ab",
         "zh-hant/abyss-eye": "c1e7322d75e2c167ae3fc35cf5d3321b1377aee12d7ece09b3b0283df9d841f7",
         "zh-hant/black-bolt": "7ee8dd0939955765b5153a1ac577523091f5840fb03c1d647bf5e77d470e9e49",
         "zh-hant/jet-black-spirit": "e8b1eeb670611e17a9811fdb24a35ec3b4a69610786407734fe785f37b56d690",
@@ -2294,16 +2296,16 @@
         "zh-hant/dark-phantasma": "c8f9d8a13ec23ac4ed3f83b4b848e09892687c6c3af06a91201ed92bccb64aff",
         "zh-hant/ruler-of-the-black-flame": "2e7661bd3aba48cb9a4399a1a9042aed1b20a8a43da887be912b9e684a78f911"
       },
-      "sets": 136,
-      "variantCount": 16086,
+      "sets": 137,
+      "variantCount": 16164,
       "rarityCoverage": {
         "Unknown": {
           "cards": 5358,
           "imageRecords": 5357
         },
         "Double Rare (RR)": {
-          "cards": 752,
-          "imageRecords": 752
+          "cards": 760,
+          "imageRecords": 760
         },
         "Triple Rare (RRR)": {
           "cards": 137,
@@ -2323,11 +2325,11 @@
         },
         "Art Rare (AR)": {
           "cards": 567,
-          "imageRecords": 566
+          "imageRecords": 567
         },
         "Special Art Rare (SAR)": {
           "cards": 271,
-          "imageRecords": 268
+          "imageRecords": 271
         },
         "Futuristic Rare (FUR)": {
           "cards": 2,
@@ -2362,16 +2364,16 @@
           "imageRecords": 3
         },
         "Common (C)": {
-          "cards": 2535,
-          "imageRecords": 2535
+          "cards": 2573,
+          "imageRecords": 2573
         },
         "Uncommon (U)": {
-          "cards": 1952,
-          "imageRecords": 1952
+          "cards": 1976,
+          "imageRecords": 1976
         },
         "Rare (R)": {
-          "cards": 715,
-          "imageRecords": 715
+          "cards": 723,
+          "imageRecords": 723
         },
         "Radiant Rare (K)": {
           "cards": 19,
@@ -2883,9 +2885,9 @@
     }
   },
   "relationshipCoverage": {
-    "verifiedArtworkGroups": 20105,
-    "crossLanguageArtworkGroups": 19345,
-    "cardsInCrossLanguageArtworkGroups": 78716,
+    "verifiedArtworkGroups": 20183,
+    "crossLanguageArtworkGroups": 19423,
+    "cardsInCrossLanguageArtworkGroups": 78872,
     "verifiedLanguageExclusiveCards": 1232,
     "exclusiveArtworkGroups": 762,
     "exclusiveClassificationLimitation": "Exclusivity means the artwork appears in only one supported EN, JP or CN language category in the current CardCorpus catalogue; it is not a worldwide guarantee.",
@@ -2915,8 +2917,8 @@
       {
         "file": "/catalogue/search-000.json",
         "count": 7000,
-        "bytes": 2272704,
-        "sha256": "17640e2fabdeb97005e0ae6a18fdc9e4305be760f96facba13036fbd77f75a94"
+        "bytes": 2275308,
+        "sha256": "749b1fe35950b2cfa65f447ef0bdef4a700b44285b4509e7db78fe39cbf45a80"
       },
       {
         "file": "/catalogue/search-001.json",
@@ -2969,24 +2971,24 @@
       {
         "file": "/catalogue/search-009.json",
         "count": 7000,
-        "bytes": 2208150,
-        "sha256": "bfe130b8d6359522c74c941afb3c222ab9c19173f358e695340dc094cbca3221"
+        "bytes": 2206303,
+        "sha256": "05b924d78b9d0280b4c662eb90f5b89c842289b76af7c4a59b4ed69d981d5d68"
       },
       {
         "file": "/catalogue/search-010.json",
         "count": 7000,
-        "bytes": 2213776,
-        "sha256": "7575e2fccec2e8f1dcf1da1faed6835a574eb62e30060aa716c51c46e3b7bbd5"
+        "bytes": 2212654,
+        "sha256": "fbf581d802297ef0109ddb67f5aaf8b71f2b50782f19e16b8bffb322e20c564a"
       },
       {
         "file": "/catalogue/search-011.json",
-        "count": 5368,
-        "bytes": 1668653,
-        "sha256": "cc282443ac4a868be2ddf6da145fec7045dd8f1bc91cfe9be8b846b66b0f1b3e"
+        "count": 5446,
+        "bytes": 1694354,
+        "sha256": "9e8676ca504cbd68ba21e650a189fe36fec593997e1d8a7f9bad517063d575d8"
       }
     ],
-    "count": 82368,
-    "bytes": 25924053
+    "count": 82446,
+    "bytes": 25949389
   },
   "ownershipIdMigration": {
     "mappedLegacyIds": 32084,
