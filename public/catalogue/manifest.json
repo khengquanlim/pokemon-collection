@@ -2,8 +2,8 @@
   "source": "CardCorpus API v1",
   "sourceLicense": "CardCorpus dataset metadata CC BY 4.0",
   "imageTerms": "Images are hosted remote AVIF assets; image copyright remains with respective owners. Not mirrored.",
-  "catalogueVersion": "6c857c41a45a4546",
-  "generatedAt": "2026-12-10T16:49:26.637885+00:00",
+  "catalogueVersion": "1f5bf3a1accd4fc7",
+  "generatedAt": "2026-12-11T18:06:57.340511+00:00",
   "languages": {
     "en": {
       "file": "/catalogue/en-000.json",
@@ -39,8 +39,8 @@
         {
           "file": "/catalogue/en-003.json",
           "count": 3500,
-          "bytes": 1758175,
-          "sha256": "620bfe70c81ad49492cb7c00d1676c472abdb893256ef8f0fbe102e9ffc1b7db"
+          "bytes": 1758181,
+          "sha256": "d721ec192c36b8a3863985a8a96000922eb59a618578d79df8b83e47eb06b749"
         },
         {
           "file": "/catalogue/en-004.json",
@@ -70,8 +70,8 @@
       "count": 25320,
       "imageRecords": 25313,
       "imageCoverage": 99.97,
-      "sha256": "b248032a5e3195ecce91afaa74e897fbe488b1035bff2c1b9fee4d942fcfc832",
-      "bytes": 12965328,
+      "sha256": "0c1644ce511665dfd47882176e03a45327f93996e2e7a42a1420cea4d378ac64",
+      "bytes": 12965334,
       "detailFiles": {
         "english/2004-world-championships-deck-blaziken-tech": "/catalogue/details/en/68b3dcdf2b3081e12eb3.json",
         "english/2004-world-championships-deck-magma-spirit": "/catalogue/details/en/00ff2745bf032569e282.json",
@@ -523,7 +523,7 @@
         "english/celebrations": "c7c50878f936189a767f2e8ca3b9fc014eda6236afb5480185238e59639faac3",
         "english/celestial-storm": "1e84f95d9aaf67bd216b1743b4b9fbea760d7c67b42d262c310c2b96ad4fdf64",
         "english/champion-s-path": "0339eff28f2e242b7649fce5528abf81e9ff26ba1b62751baaee915067c26791",
-        "english/chaos-rising": "a3609fa667fb4c150ece90b8b84b9bf19a9ab8a174d7ca9c0c9c3dc7904cb6d2",
+        "english/chaos-rising": "5c92ba93bbef3ff9006746381d2c0ef53197add9aa77f3dfef604ddf2e6d7458",
         "english/chilling-reign": "9feb25ce2478eec9b9bc046fe2c037829ae64a1dfff7bfc371cfbf298426bfb7",
         "english/cosmic-eclipse": "450ed18893c174d13ac32510c0f30868e08c2b1b20d0b9af5dc5b0c78dadf2c6",
         "english/countdown-calendar-2008": "3046ee2509faf2e43e403a8af212083d7cda2f85c708cf3b44e44e7004a4d6c4",
@@ -615,8 +615,8 @@
         "english/mcdonald-s-match-battle-2023": "cd7896bbdc4d3c4d2ef26f084d64eb3cd736b45d037ff48c1534a56451b929e6",
         "english/mcdonald-s-sun-moon-2017": "7aba0c2e0f4fd55c356e054ad59e471d1b4b010184bbe00627450f590301017e",
         "english/mcdonald-s-xy-2014": "a51a7d8024bcd254d90aa035419af00187499b4f5c09b37beb63d1229a7cf8cf",
-        "english/me-black-star-promos": "7840d159b4372c72bc669dbd60507f7c980e5079763d30b450647c8b5d7fd40f",
-        "english/mega-evolution-base-set": "91c5032515fd3064b88a0297c5c0e1ddfd6132dc643baab41bfc97cf4d2e476c",
+        "english/me-black-star-promos": "e7d671cf965b20a5588589d373f321758b808e32d250ed94361740385562f11f",
+        "english/mega-evolution-base-set": "1bf2b7759a81403cc2398bb96eb24ac69bc4344e8718fc487111851607f0dcd5",
         "english/mega-evolution-basic-energy": "11818062c6652d65271b25fc89058e01b392aa445124f66b98b9cebc66ac4a14",
         "english/miscellaneous-promos": "9e59fa70d3f7a3a439727f9c21b2a250707dcec7ecc1cc40c60e7c224e6454b9",
         "english/my-first-battle": "377171dc4eccc8c4a1e022248b8ab74a03e76c850e67610f8776b4a33351dd9e",
@@ -632,7 +632,7 @@
         "english/paldea-evolved": "33acf88c48c53457a4e62c2050c8a37e4038d196b8a62a5cd7804aff84a92818",
         "english/paldean-fates": "b271c81ec65c843fd6c3062e130a6e050f21b191af4b0f6661f1d26c080e6681",
         "english/paradox-rift": "51f7392c8b778c88250b6eea486284a4a296f715d439163a03dff619ae3de1e3",
-        "english/perfect-order": "4f48b49cd8608095c0cff652f51454f972e09a22a650ed13a20f4cd2ac3ee9b5",
+        "english/perfect-order": "c71707934062bb28c9fdfa232c79556e45a7ee70a21cfff2e776a3f22254b285",
         "english/phantasmal-flames": "fa8fae14946d82e634d7a205028d3e005d249f92564b7fa34c037223c9ab4b85",
         "english/phantom-forces": "0bda9a2685bf3e4f18b576b554e7de9ba3dc2d7dda5ba92c399f2d3ef9b52baa",
         "english/pikachu-world-collection": "8d20101b6d22ce3ae37dc099649fce1c4e4f8599e505ef0d0dcc82b05e5b7b71",
@@ -725,7 +725,7 @@
         "english/xy-trainer-kit-wigglytuff": "8c35216e65eee49a45a33657906fb64a036104b5abfbfb8839ad372b19dd6f45"
       },
       "sets": 324,
-      "variantCount": 44989,
+      "variantCount": 44994,
       "rarityCoverage": {
         "Common": {
           "cards": 5842,
@@ -886,39 +886,39 @@
         {
           "file": "/catalogue/ja-004.json",
           "count": 3500,
-          "bytes": 1877691,
-          "sha256": "7c4eb8db6f91bf60f59d4e75c248488a7daab7b4a86dbdcebdff38985d663483"
+          "bytes": 1878320,
+          "sha256": "71f8af679d00020c1eeb374b3b84105fecd093baf1e0fce0076e3a43d19c1f38"
         },
         {
           "file": "/catalogue/ja-005.json",
           "count": 3500,
-          "bytes": 1905070,
-          "sha256": "0fa50739d4c0ae8ab02e18b388ec79beb1db287612d9f211d81c98518e3787ad"
+          "bytes": 1907668,
+          "sha256": "ad524fd81605815010cb57a94a07a47b43b69859e5195cbacce8b6a62293b5ab"
         },
         {
           "file": "/catalogue/ja-006.json",
           "count": 3500,
-          "bytes": 1864192,
-          "sha256": "1d33a3c5d3c29300a3b4b346278674d2eeac87e1009e13a3e9097180e3fe74ef"
+          "bytes": 1863312,
+          "sha256": "d0e9cc2565edff902921b6450bda85c3bcf671f49a436a7ac931e615a4ee9514"
         },
         {
           "file": "/catalogue/ja-007.json",
           "count": 3500,
-          "bytes": 1855856,
-          "sha256": "bc2a771ae098838428dfcb0aeb7176385e1555042fc68643617c86cba2b094d8"
+          "bytes": 1856460,
+          "sha256": "d77762f1715a123340dbc90f85ab156b12029a84f59248592cd085f893412315"
         },
         {
           "file": "/catalogue/ja-008.json",
-          "count": 464,
-          "bytes": 247483,
-          "sha256": "49b5696470088d955ef2fd5e285ccf13f03b5ddc21d0dac7f5506584bca105ec"
+          "count": 502,
+          "bytes": 267629,
+          "sha256": "df43ecde35c2cf078e075f0efb9f7d653773f73c3274f8427671dc7dd99285ff"
         }
       ],
-      "count": 28464,
-      "imageRecords": 28313,
+      "count": 28502,
+      "imageRecords": 28351,
       "imageCoverage": 99.47,
-      "sha256": "d18b12744150176f8b9ea3ef51351e4dbaa2d5b14b701777900f4afcf1f8749a",
-      "bytes": 15128147,
+      "sha256": "7a7de3dfb30b09ae37bce2a75710df9199cb1fd5196c51e7e7c827c71718ac5b",
+      "bytes": 15151244,
       "detailFiles": {
         "japanese/2009-energies": "/catalogue/details/ja/569ca8550385f1a4a4b9.json",
         "japanese/25th-anniversary-collection": "/catalogue/details/ja/463a414615b4051c73b0.json",
@@ -1152,6 +1152,7 @@
         "japanese/zacian-zamazenta-vs-eternatus-special-deck-set": "/catalogue/details/ja/1b38181834f92bcb1584.json",
         "japanese/charizard-vstar-vs-rayquaza-vmax-special-deck-set": "/catalogue/details/ja/bf75416fbc9f2abfde89.json",
         "japanese/svg-special-deck-set": "/catalogue/details/ja/7ed2e24eed5f7e6bb26f.json",
+        "japanese/special-deck-set-mega": "/catalogue/details/ja/c993bf035af331ac8c0d.json",
         "japanese/space-juggler": "/catalogue/details/ja/cc2ca9c61060765190d5.json",
         "japanese/super-legend-set-xerneas-ex-yveltal-ex": "/catalogue/details/ja/ccb3c643007258d0d54e.json",
         "japanese/xerneas-half-deck": "/catalogue/details/ja/4b4cbcdf02cab3035fc1.json",
@@ -1604,6 +1605,7 @@
         "japanese/zacian-zamazenta-vs-eternatus-special-deck-set": "38efa635a82e6917c3cbdcbdf3616e5651b94f47be1f4006e9236adce006755c",
         "japanese/charizard-vstar-vs-rayquaza-vmax-special-deck-set": "d44d02563c0324ebc3c6d50484122eeb0869b48abdecbcc55ec343b4799504d1",
         "japanese/svg-special-deck-set": "6a1d524e68b2e610f24d9699ab3bccf9e5aaea5dd4a78fc0628d6889906236c7",
+        "japanese/special-deck-set-mega": "b7ef5cb1fa259102f800acb5f2bf74acd65710e1af7c013ffcf5e0031893d00d",
         "japanese/space-juggler": "fc538fccf91a9adda578496d78e88519d9a5e9abcc21346e12f9994042fa00e0",
         "japanese/super-legend-set-xerneas-ex-yveltal-ex": "9e25020f642edc409a9bfc5e583f536c0a2ef92a45271f5fab81eaf2e2e596b4",
         "japanese/xerneas-half-deck": "cfe29be4b13f7541f86813ea1a11482982753d65acb5636a594fea4a9bd4d465",
@@ -1823,12 +1825,12 @@
         "japanese/clash-at-the-summit": "8c6bfa0b062ae226572dbfd84c02927e8eee29346dc38acdc28f3ff5d42f95db",
         "japanese/ruler-of-the-black-flame": "c7f4111bed477be87388b1a6f104d7e19831a7e90945eeadd717775a49de6a34"
       },
-      "sets": 450,
-      "variantCount": 37925,
+      "sets": 451,
+      "variantCount": 37969,
       "rarityCoverage": {
         "Unknown": {
-          "cards": 9455,
-          "imageRecords": 9347
+          "cards": 9493,
+          "imageRecords": 9385
         },
         "Double Rare (RR)": {
           "cards": 898,
@@ -1997,27 +1999,27 @@
         {
           "file": "/catalogue/zh-tw-002.json",
           "count": 3500,
-          "bytes": 1815104,
-          "sha256": "a8c05fb36d7c336a24a83574b23b9168bf9f3df14a0cbdb9da484ee9dadd13f9"
+          "bytes": 1814798,
+          "sha256": "22ce64c06388bf7843d3d66c51e7132bfadc58180c836bcb4e1c619d55f61ec7"
         },
         {
           "file": "/catalogue/zh-tw-003.json",
           "count": 3500,
-          "bytes": 1809212,
-          "sha256": "a5f832fdf10f35cdd0bfc55e863092ec0f2616163018b3ea1f0d45d69fb15400"
+          "bytes": 1809374,
+          "sha256": "9de698c83e33353663948b8cf822e5cac3d98f57ad51dfbc5f7303cc50a639bc"
         },
         {
           "file": "/catalogue/zh-tw-004.json",
-          "count": 1190,
-          "bytes": 622388,
-          "sha256": "e7fb1e39a66d90296940fefebaaad5c3dc48851939ccd66bf670400770a024c6"
+          "count": 1205,
+          "bytes": 630305,
+          "sha256": "1949e7bbfcffaf7f62b78389f05eaffc78c46fe8268c2ba8a8d5a6adddbd28b6"
         }
       ],
-      "count": 15190,
-      "imageRecords": 14102,
+      "count": 15205,
+      "imageRecords": 14117,
       "imageCoverage": 92.84,
-      "sha256": "a0e01a7583732f512594b5c74ac177da778cf8b8e7e7dc6251701565798f02a5",
-      "bytes": 7924388,
+      "sha256": "ec607f1209e5c9653a38567b20409975aeb817139500fb9aeea70af7ebff3826",
+      "bytes": 7932161,
       "detailFiles": {
         "zh-hant/25th-anniversary-collection": "/catalogue/details/zh-tw/08a1d5730cfb95ecf4aa.json",
         "zh-hant/30th-celebration": "/catalogue/details/zh-tw/a088563d4d1270d15314.json",
@@ -2245,7 +2247,7 @@
         "zh-hant/sword-shield-promos": "bd4cc6d55807a24ea3e760a97ee40b701a4626b423c71931bc4801a283a02e40",
         "zh-hant/sun-moon-promos": "57954d920c8b305d837910f8454e681c34821a13809346d191c461b907b2768e",
         "zh-hant/scarlet-violet-promos": "f75d5b9cb630706f10e4730cf89434faba26cfe86267c715e9e0a9fa76849156",
-        "zh-hant/mega-evolution-promos": "ac2b601d595645fbe6dd02ad4f0898e511b915d63dc3f949fa4866509b720818",
+        "zh-hant/mega-evolution-promos": "6a78d15891ee4d334adc2d4a989fa1f400806e02f05dbbd4cac62a23a86234bb",
         "zh-hant/charizard-vstar-vs-rayquaza-vmax-special-deck-set": "35eb33549422b3f36078ff3a4f12fce37cf5c633130da8c082054066c8f66bb3",
         "zh-hant/zacian-zamazenta-vs-eternatus-special-deck-set": "2cd31042c5df78f0d50c5c12f0ad5d70701a2e7fee971913382e93d8089f0600",
         "zh-hant/wild-force": "c0d9d5e5928fade484c71370f3193a0de44816863c6206e5a60a6371f616d42b",
@@ -2297,7 +2299,7 @@
         "zh-hant/ruler-of-the-black-flame": "2e7661bd3aba48cb9a4399a1a9042aed1b20a8a43da887be912b9e684a78f911"
       },
       "sets": 137,
-      "variantCount": 16164,
+      "variantCount": 16179,
       "rarityCoverage": {
         "Unknown": {
           "cards": 5358,
@@ -2412,8 +2414,8 @@
           "imageRecords": 9
         },
         "Promo": {
-          "cards": 770,
-          "imageRecords": 698
+          "cards": 785,
+          "imageRecords": 713
         },
         "Shiny Rare (S)": {
           "cards": 278,
@@ -2445,33 +2447,33 @@
         {
           "file": "/catalogue/zh-cn-000.json",
           "count": 3500,
-          "bytes": 1914067,
-          "sha256": "3ff3308e8e472e7b5edcc30ccc1afed150d948b23be6f577c0ce3494f354d73b"
+          "bytes": 1913781,
+          "sha256": "157c8c2dfb97296fe0daa156fbfd9b6e4add66a2c7f6dbb551dbbe19ba19ee81"
         },
         {
           "file": "/catalogue/zh-cn-001.json",
           "count": 3500,
-          "bytes": 1852823,
-          "sha256": "02023e4a803e364e0ae1ee7e1dabccc5cdb35b0fa14eb138c5f82a99a41633f2"
+          "bytes": 1853331,
+          "sha256": "c2100ea02a06466f92e9a6451a006550c68d6dc712ce0b050f735e2a4c99ff2b"
         },
         {
           "file": "/catalogue/zh-cn-002.json",
           "count": 3500,
-          "bytes": 1830440,
-          "sha256": "0adb8acc7c1abc5f26e5d8fdca14e9edeca5dacb93313e238b878bf51d0b83b4"
+          "bytes": 1830608,
+          "sha256": "d45f8bf908a6079eaa0c8c12d9ec4d20cb041b51c30ce581d42c54d570c1ca3b"
         },
         {
           "file": "/catalogue/zh-cn-003.json",
-          "count": 2972,
-          "bytes": 1565405,
-          "sha256": "4df9fbccf70f28f835e5ccad19ab656c90d79f6f98c81ab23efee6cb2203912d"
+          "count": 2983,
+          "bytes": 1570843,
+          "sha256": "3bd5f7fc8c4acab12a9ec3b41583f4733fa87f6826b225e3cdeed3034de16799"
         }
       ],
-      "count": 13472,
-      "imageRecords": 13472,
+      "count": 13483,
+      "imageRecords": 13483,
       "imageCoverage": 100.0,
-      "sha256": "ec3f939456ababc65323cb6fb0095d385231639d7f16e87dc601f50455273981",
-      "bytes": 7162732,
+      "sha256": "5f198c0873df45de84141ac5bc255a9d2baa2b02f3b58b1ab14923a1b75a2e54",
+      "bytes": 7168560,
       "detailFiles": {
         "zh-hans/30th-celebration-deluxe-deck-set": "/catalogue/details/zh-cn/641f648ae6feb1f58eb6.json",
         "zh-hans/30th-celebration": "/catalogue/details/zh-cn/fb8fa8604b8811269fab.json",
@@ -2618,7 +2620,7 @@
       "detailFileHashes": {
         "zh-hans/30th-celebration-deluxe-deck-set": "2b15cef34c54759b68dcb23ea61a1a1e1e3edd663795e83e09d9b161a8b2f1fc",
         "zh-hans/30th-celebration": "89ced60995a95e9a843d6a43774868080f4744f69a8a38501e6dd415c27e5fc4",
-        "zh-hans/30th-anniversary-chinese-promos": "56bcbed66462489a7d019145831f163f34d8e39dcb714c18eb55c0f6e53bd579",
+        "zh-hans/30th-anniversary-chinese-promos": "616ef9e5f4c02dce0754180e33b7a29950cbf7012ade1d00b82d68b470b0ce6e",
         "zh-hans/scarlet-violet-energies": "649476f3a1c5b15027e8615304460934075fd68ce8e2f789949edffa2b40f6e3",
         "zh-hans/meowth-s-little-tricks": "90d5a7d18f0265bf364ca6cf662d8e1ef74f240f04580e471bce994f9cd8ef7a",
         "zh-hans/nine-colours-gathering-friend": "0acd161335d8585937d16e151756df7622d980716da3595ffdf5c66a9a5892de",
@@ -2715,7 +2717,7 @@
         "zh-hans/fearless-terastal": "4cf3bd58e981ae2e115af99d1f0580dc750a784151c795a4de24b8194bfb51a3",
         "zh-hans/stellar-crystal": "22610fa2f92daddaaae4c7b764b66fc173f6e69ae4a7674c882897b8eaccbd91",
         "zh-hans/shadow-of-glory": "2eb2fa449a61db8605255921686b5bb5bc3e007089c103182028de1308d08309",
-        "zh-hans/sv-chinese-promos": "1e1276ca55e9cf91d9aaff926b8c35ebdee8e9d7bc0bc7f3231093fe81192f90",
+        "zh-hans/sv-chinese-promos": "797e09bbf107beb42a865123541c1c393883b392900644634d2e1b5b8e846bb7",
         "zh-hans/dynamax-clash-flame": "d3260ba98cecb341238e2257f5a1a2d151395a3066fd936db4769cc5787469f8",
         "zh-hans/dynamax-clash-thunder": "2ababf3de0a377a676e1e891340150b648695ac473d93eeee89bae109cae995a",
         "zh-hans/dynamax-tactics": "4f348f8da288565b6b970e2689f3602b6316d05427958cba07ba671b741db63b",
@@ -2759,7 +2761,7 @@
         "zh-hans/dragon-resurgence": "bf78bb1bef93964072520da00590c76003bfa06e9e59b38c338a7b6e43e1fc31"
       },
       "sets": 141,
-      "variantCount": 21438,
+      "variantCount": 21449,
       "rarityCoverage": {
         "Unknown": {
           "cards": 4484,
@@ -2802,8 +2804,8 @@
           "imageRecords": 3
         },
         "Promo": {
-          "cards": 735,
-          "imageRecords": 735
+          "cards": 746,
+          "imageRecords": 746
         },
         "Uncommon (U)": {
           "cards": 1662,
@@ -2886,10 +2888,10 @@
   },
   "relationshipCoverage": {
     "verifiedArtworkGroups": 20183,
-    "crossLanguageArtworkGroups": 19423,
-    "cardsInCrossLanguageArtworkGroups": 78872,
-    "verifiedLanguageExclusiveCards": 1232,
-    "exclusiveArtworkGroups": 762,
+    "crossLanguageArtworkGroups": 19425,
+    "cardsInCrossLanguageArtworkGroups": 78935,
+    "verifiedLanguageExclusiveCards": 1230,
+    "exclusiveArtworkGroups": 760,
     "exclusiveClassificationLimitation": "Exclusivity means the artwork appears in only one supported EN, JP or CN language category in the current CardCorpus catalogue; it is not a worldwide guarantee.",
     "artworkRelationshipSource": "CardCorpus native painting pointers (CC BY 4.0)"
   },
@@ -2917,78 +2919,78 @@
       {
         "file": "/catalogue/search-000.json",
         "count": 7000,
-        "bytes": 2275308,
-        "sha256": "749b1fe35950b2cfa65f447ef0bdef4a700b44285b4509e7db78fe39cbf45a80"
+        "bytes": 2275548,
+        "sha256": "95f04ae7862ba6631b261eac57f4a2eb5659ffd7600c3de547c04733b47fcad5"
       },
       {
         "file": "/catalogue/search-001.json",
         "count": 7000,
-        "bytes": 2067460,
-        "sha256": "7bcd2425ff3847fae755ee1de73d173f4946f48f9805450aa2ffe48956656e4a"
+        "bytes": 2067539,
+        "sha256": "a0848e52e68c7a3a5b10e239c37399e2f1960ced0c2fbd13e8a6567216b5a111"
       },
       {
         "file": "/catalogue/search-002.json",
         "count": 7000,
-        "bytes": 2131042,
-        "sha256": "b3eb26d835359975c74913b38ce9b28e6cbb95c534c1c4aa50d1198e9e360e5e"
+        "bytes": 2131111,
+        "sha256": "11a682b6dc58be011b8d471cece0cad6eaf551bcc4e746a95edfb77ebf3e2ade"
       },
       {
         "file": "/catalogue/search-003.json",
         "count": 7000,
-        "bytes": 2157099,
-        "sha256": "c83129f19924ade7393f8d774855989afa1e1c097d562d26795037f2b38b6d4f"
+        "bytes": 2157034,
+        "sha256": "eb201580a77aacf62703766b37c02b5ac9353fef50eadbabce880d7d58a5739a"
       },
       {
         "file": "/catalogue/search-004.json",
         "count": 7000,
-        "bytes": 2118999,
-        "sha256": "cd17303686fdfbc040b91a03631f74e0a03319e9f8e574d8a36864f4abbf06f9"
+        "bytes": 2118897,
+        "sha256": "ce98276aaf73fc8c7c8e9ea46131508227a9680a38bdc1538d3131cd280d53d8"
       },
       {
         "file": "/catalogue/search-005.json",
         "count": 7000,
-        "bytes": 2225660,
-        "sha256": "1fc25f98ce423552b132dc8263022421a9025fd7d59c118b2b893405f07c6c1b"
+        "bytes": 2225412,
+        "sha256": "99fe44fef10364d69de15b7cb426203eb51cdb30539e738a5bb26dc0c37dca87"
       },
       {
         "file": "/catalogue/search-006.json",
         "count": 7000,
-        "bytes": 2342108,
-        "sha256": "512b3a7a78d5424942f1b7f5cb62b0dee289d6a66e11f84047d79754889d31ce"
+        "bytes": 2345727,
+        "sha256": "56866a9bbd1570dd950ace5a323e17e6e378c8601c119009c76a94cae83e7b56"
       },
       {
         "file": "/catalogue/search-007.json",
         "count": 7000,
-        "bytes": 2219101,
-        "sha256": "0c29659b16edcb2d859dc065ca93d14c8e2558559f0a918697f3fd526f2f99db"
+        "bytes": 2219073,
+        "sha256": "e8f729d3a731e7c9f16bdae26a280d2dd0984ff7f1b0906e3b920ab1a2f9d4e1"
       },
       {
         "file": "/catalogue/search-008.json",
         "count": 7000,
-        "bytes": 2299301,
-        "sha256": "b2cae05dda3e5c4a412b53c5873238000e6e6e3fddad3ddf9c6d2dfbd9632bfb"
+        "bytes": 2297579,
+        "sha256": "2515e2b4da482462e1de6a2572fe8a46795b9757d7121d09c23665860b1e635a"
       },
       {
         "file": "/catalogue/search-009.json",
         "count": 7000,
-        "bytes": 2206303,
-        "sha256": "05b924d78b9d0280b4c662eb90f5b89c842289b76af7c4a59b4ed69d981d5d68"
+        "bytes": 2207367,
+        "sha256": "986ae438c9502e83977bafbccc1910d61aa6464f219f189f4ebe9ca9a1b69731"
       },
       {
         "file": "/catalogue/search-010.json",
         "count": 7000,
-        "bytes": 2212654,
-        "sha256": "fbf581d802297ef0109ddb67f5aaf8b71f2b50782f19e16b8bffb322e20c564a"
+        "bytes": 2211098,
+        "sha256": "6c98a69707eb29b1555aa5df7946e09e74778f05c2aa5f4ed467c852e6e3b490"
       },
       {
         "file": "/catalogue/search-011.json",
-        "count": 5446,
-        "bytes": 1694354,
-        "sha256": "9e8676ca504cbd68ba21e650a189fe36fec593997e1d8a7f9bad517063d575d8"
+        "count": 5510,
+        "bytes": 1716332,
+        "sha256": "82e919f62ab0e8c07ef7c867c51226d6a393d849a40aa51a3ad37233b5735f91"
       }
     ],
-    "count": 82446,
-    "bytes": 25949389
+    "count": 82510,
+    "bytes": 25972717
   },
   "ownershipIdMigration": {
     "mappedLegacyIds": 32084,
