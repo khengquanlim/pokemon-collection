@@ -2,8 +2,8 @@
   "source": "CardCorpus API v1",
   "sourceLicense": "CardCorpus dataset metadata CC BY 4.0",
   "imageTerms": "Images are hosted remote AVIF assets; image copyright remains with respective owners. Not mirrored.",
-  "catalogueVersion": "ee6de3f15c8c5ef8",
-  "generatedAt": "2026-12-15T21:37:45.620960+00:00",
+  "catalogueVersion": "f16a61a354e793d4",
+  "generatedAt": "2026-12-16T13:26:51.107685+00:00",
   "languages": {
     "en": {
       "file": "/catalogue/en-000.json",
@@ -39,8 +39,8 @@
         {
           "file": "/catalogue/en-003.json",
           "count": 3500,
-          "bytes": 1758181,
-          "sha256": "d721ec192c36b8a3863985a8a96000922eb59a618578d79df8b83e47eb06b749"
+          "bytes": 1758284,
+          "sha256": "f7f40531291cb7849a659d5fdf9a6061aa92aacb9b3430e73c1a55bad50b9f7f"
         },
         {
           "file": "/catalogue/en-004.json",
@@ -63,15 +63,15 @@
         {
           "file": "/catalogue/en-007.json",
           "count": 820,
-          "bytes": 405940,
-          "sha256": "519fc5b5aae4ded4f18d3e387ee0e52cddac8b2f5ba0fa83f1ab61af619fc838"
+          "bytes": 406048,
+          "sha256": "ac550931589386bdd01a1ae2ce870ad0adec53f13a7b135652ffba96db380113"
         }
       ],
       "count": 25320,
       "imageRecords": 25313,
       "imageCoverage": 99.97,
-      "sha256": "3205ca9b266ead4fb72f18338237842bda8d0e188d19a57a10f0a6924100a498",
-      "bytes": 12965510,
+      "sha256": "0580250a1936595de8a6eab70d4c8a17917d5ad5afb332801377870aef3850be",
+      "bytes": 12965721,
       "detailFiles": {
         "english/2004-world-championships-deck-blaziken-tech": "/catalogue/details/en/68b3dcdf2b3081e12eb3.json",
         "english/2004-world-championships-deck-magma-spirit": "/catalogue/details/en/00ff2745bf032569e282.json",
@@ -585,7 +585,7 @@
         "english/gym-series-three": "180c8aa7ee14f59a97cb6f04a4e5689003c5c5130b869a2f125c3ee07e2346a1",
         "english/gym-series-two": "e798cacf25edb74358b1b1772fd9d24534c9d1341bb245ba7e03ba63cee04b43",
         "english/heartgold-soulsilver": "aa6a5a7ae39d919fc748078fa9a8da076820c5d72b60be5e2f7b045b514bf9c6",
-        "english/hgss-black-star-promos": "4eec3b55e2b89f131152b208497777991754d2525ccb86c5ee63097dc479cc15",
+        "english/hgss-black-star-promos": "41bcb5e77514b5f26ccdd677b36d4ada44470b40541586721df92839b95fbc12",
         "english/hidden-fates": "62ce9b9afa55ff41bdd076920a64fa2adc57631714289aa18ed4236fef825eb4",
         "english/holiday-calendar-2022": "54de371fea0813a1442a18f84237915e9da92a9870193d72c05eae2ed27b6448",
         "english/holiday-calendar-2023": "d24a062adabd1d4477649925624270945ab44a0177929f2f69a03ee3df21c269",
@@ -714,7 +714,7 @@
         "english/white-flare": "9225eb71d3395a099e2604140352bc65e5932c2fb80f9eb0d9c78d775c677b1d",
         "english/wizards-black-star-promos": "4e488a48e73bc59d0467854aa79b06e81b1a1f995f59cec093f06bb29095d929",
         "english/xy-base-set": "60a272f3cd763c7d94d43cfb07ecf1bd22d5a987dd85dfc6224a9d045a439a86",
-        "english/xy-black-star-promos": "cfa661691195f8406afa1c2e912294ff43ead020e0d20b29d9ac45c49ee586b2",
+        "english/xy-black-star-promos": "e5033aac05db8ef2e1a8f095e46769a9e54b311006fb3346af98efbbeaab0a5a",
         "english/xy-trainer-kit-bisharp": "f6b70ebec2d38465d07837b2ed48be942c6517f1cb16550cc8cb8b5c07fed603",
         "english/xy-trainer-kit-latias": "39b88bdcc379d7dd601af6367011d675c4dedf263b4b64b9b7235d23f319b82e",
         "english/xy-trainer-kit-latios": "10e70df0e68a8265c4af494024b8baa489d9b1fbe89dcd9d958edebf01be4140",
@@ -2887,11 +2887,11 @@
     }
   },
   "relationshipCoverage": {
-    "verifiedArtworkGroups": 20191,
+    "verifiedArtworkGroups": 20197,
     "crossLanguageArtworkGroups": 19426,
     "cardsInCrossLanguageArtworkGroups": 78945,
-    "verifiedLanguageExclusiveCards": 1237,
-    "exclusiveArtworkGroups": 767,
+    "verifiedLanguageExclusiveCards": 1243,
+    "exclusiveArtworkGroups": 773,
     "exclusiveClassificationLimitation": "Exclusivity means the artwork appears in only one supported EN, JP or CN language category in the current CardCorpus catalogue; it is not a worldwide guarantee.",
     "artworkRelationshipSource": "CardCorpus native painting pointers (CC BY 4.0)"
   },
@@ -2931,8 +2931,8 @@
       {
         "file": "/catalogue/search-002.json",
         "count": 7000,
-        "bytes": 2131536,
-        "sha256": "e5c1a10dcd10775402069d076c76226eae2c03bc5b419a996a6afdd825de4eec"
+        "bytes": 2131639,
+        "sha256": "c7c2cae5837799f2e2e4f55b449e83e46fd2d6b8267e5ba7da5eae8eaf34160d"
       },
       {
         "file": "/catalogue/search-003.json",
@@ -2949,8 +2949,8 @@
       {
         "file": "/catalogue/search-005.json",
         "count": 7000,
-        "bytes": 2224821,
-        "sha256": "a8bc0911f6746267ce1c4e26f1062a6a7afb310f0f06c106ff3fc4b5e740ffe4"
+        "bytes": 2224929,
+        "sha256": "50dbb79773993f0b86af74a03f64719848b4a00d7f0533f3dcc73b19002c8e98"
       },
       {
         "file": "/catalogue/search-006.json",
@@ -2990,7 +2990,7 @@
       }
     ],
     "count": 82519,
-    "bytes": 25977283
+    "bytes": 25977494
   },
   "ownershipIdMigration": {
     "mappedLegacyIds": 32084,
