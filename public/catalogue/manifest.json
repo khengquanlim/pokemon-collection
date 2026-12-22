@@ -2,8 +2,8 @@
   "source": "CardCorpus API v1",
   "sourceLicense": "CardCorpus dataset metadata CC BY 4.0",
   "imageTerms": "Images are hosted remote AVIF assets; image copyright remains with respective owners. Not mirrored.",
-  "catalogueVersion": "f407789cab9c8533",
-  "generatedAt": "2026-12-21T08:50:36.543817+00:00",
+  "catalogueVersion": "17d51bfd02ab7750",
+  "generatedAt": "2026-12-22T08:50:29.450420+00:00",
   "languages": {
     "en": {
       "file": "/catalogue/en-000.json",
@@ -523,7 +523,7 @@
         "english/celebrations": "c7c50878f936189a767f2e8ca3b9fc014eda6236afb5480185238e59639faac3",
         "english/celestial-storm": "1e84f95d9aaf67bd216b1743b4b9fbea760d7c67b42d262c310c2b96ad4fdf64",
         "english/champion-s-path": "0339eff28f2e242b7649fce5528abf81e9ff26ba1b62751baaee915067c26791",
-        "english/chaos-rising": "ab04f5ef67ab9f65bdd9fbb71cd5349c5719937324f54e08a713928e3173480b",
+        "english/chaos-rising": "e01abbb76c7af3bada08dbfcd55fa183a94499ed506fbc1d38bd823ad66d6067",
         "english/chilling-reign": "9feb25ce2478eec9b9bc046fe2c037829ae64a1dfff7bfc371cfbf298426bfb7",
         "english/cosmic-eclipse": "450ed18893c174d13ac32510c0f30868e08c2b1b20d0b9af5dc5b0c78dadf2c6",
         "english/countdown-calendar-2008": "3046ee2509faf2e43e403a8af212083d7cda2f85c708cf3b44e44e7004a4d6c4",
@@ -531,7 +531,7 @@
         "english/crown-zenith": "b8a70645f78cb4028dedce325c0fc98d3190a854e30987cd1babb99eb4cfb38d",
         "english/dark-explorers": "69c943881b34c6bf3d687af0f27ba46467ffa46af23ef5e8e817e0a543f1a9e9",
         "english/darkness-ablaze": "f873c5e9087562c5a5c4c705c0f5f4d9119837e3e3e55c920343f2f20896cf8e",
-        "english/delta-reign": "10c392ff88c80f85c3e92b50700e462a553d34556647f0ff3383c15dfe25242c",
+        "english/delta-reign": "129b29eec697079ee951129ef7eb0afc87645bd946142dae79206885ed9f0d70",
         "english/destined-rivals": "a4c41d109399f9c41f420402313f09a1727dcc341c245187c0357d9cc34bee0b",
         "english/detective-pikachu": "12f933b897ce4d2c4884bb3ae29f06c46ec599d3be8c0a6231ff9e108809700d",
         "english/diamond-pearl": "b3396955a595f7c49b0217ed69c65fcbf7cb171570803fc5f2969b416aa9d7e5",
@@ -615,7 +615,7 @@
         "english/mcdonald-s-match-battle-2023": "cd7896bbdc4d3c4d2ef26f084d64eb3cd736b45d037ff48c1534a56451b929e6",
         "english/mcdonald-s-sun-moon-2017": "7aba0c2e0f4fd55c356e054ad59e471d1b4b010184bbe00627450f590301017e",
         "english/mcdonald-s-xy-2014": "a51a7d8024bcd254d90aa035419af00187499b4f5c09b37beb63d1229a7cf8cf",
-        "english/me-black-star-promos": "e7d671cf965b20a5588589d373f321758b808e32d250ed94361740385562f11f",
+        "english/me-black-star-promos": "f5ba0ae18691fc390195c26592216329d2a58597980f352e5a1d8aaee6719e7a",
         "english/mega-evolution-base-set": "0921e0e7934eb6c18794c2e88957909a66174dbe153596c632fe115c2d650534",
         "english/mega-evolution-basic-energy": "11818062c6652d65271b25fc89058e01b392aa445124f66b98b9cebc66ac4a14",
         "english/miscellaneous-promos": "9e59fa70d3f7a3a439727f9c21b2a250707dcec7ecc1cc40c60e7c224e6454b9",
@@ -632,12 +632,12 @@
         "english/paldea-evolved": "33acf88c48c53457a4e62c2050c8a37e4038d196b8a62a5cd7804aff84a92818",
         "english/paldean-fates": "b271c81ec65c843fd6c3062e130a6e050f21b191af4b0f6661f1d26c080e6681",
         "english/paradox-rift": "51f7392c8b778c88250b6eea486284a4a296f715d439163a03dff619ae3de1e3",
-        "english/perfect-order": "c71707934062bb28c9fdfa232c79556e45a7ee70a21cfff2e776a3f22254b285",
+        "english/perfect-order": "de6e5fc3546626af8ee4fe0e46319bb3dcdc86323876bfe64d1d0e4e9ff4a8ff",
         "english/phantasmal-flames": "fa8fae14946d82e634d7a205028d3e005d249f92564b7fa34c037223c9ab4b85",
         "english/phantom-forces": "0bda9a2685bf3e4f18b576b554e7de9ba3dc2d7dda5ba92c399f2d3ef9b52baa",
         "english/pikachu-world-collection": "8d20101b6d22ce3ae37dc099649fce1c4e4f8599e505ef0d0dcc82b05e5b7b71",
         "english/pikachu-world-collection-2000": "c02cb7c165298bc95f3307a3f27680b8dbda9c8ef07d80073aba5042770b9171",
-        "english/pitch-black": "e61daf1db7ee8835ab67ae069842dc2f096f06ae3c16727ca40a11990baf4488",
+        "english/pitch-black": "375cac001b6c5bb3d06506d2456a6467c7bb1861ed1b587d198624bac60bff3f",
         "english/plasma-blast": "895d72d6f0cb041861fe433173cd6dda03108043ba6702183c84a31ff0925f73",
         "english/plasma-freeze": "454280db57d460cf871626ea19f1f464409d200bbed10efc4571cfad535afb29",
         "english/plasma-storm": "19c9a0546f0008de4b249aec5fbf71873589fae809ee149c31889067f5de26c1",
@@ -725,7 +725,7 @@
         "english/xy-trainer-kit-wigglytuff": "8c35216e65eee49a45a33657906fb64a036104b5abfbfb8839ad372b19dd6f45"
       },
       "sets": 324,
-      "variantCount": 44997,
+      "variantCount": 44999,
       "rarityCoverage": {
         "Common": {
           "cards": 5842,
@@ -862,32 +862,32 @@
         {
           "file": "/catalogue/ja-000.json",
           "count": 3500,
-          "bytes": 1841468,
-          "sha256": "d147bf4d7998300a44e0fe376a5681fc72db5828a3ce95eff6e1cb9f12a3678e"
+          "bytes": 1845396,
+          "sha256": "2c8f19af7b02d6032326b0491d5e6b6c91a4de0aa326adf1f87086aaa775e451"
         },
         {
           "file": "/catalogue/ja-001.json",
           "count": 3500,
-          "bytes": 1818914,
-          "sha256": "8da462da7d6caa5cbd199d9591582588f1bfec712edbbf0933d38d3c19864b6b"
+          "bytes": 1817674,
+          "sha256": "8a2cd13fd249de6201cb43b023aea29149cf39ec719a1e9ef53ec94bd40aa733"
         },
         {
           "file": "/catalogue/ja-002.json",
           "count": 3500,
-          "bytes": 1801723,
-          "sha256": "d71401a8edf024dd6267145ec6c2d3f2338d5da0504f70014b559c1041108f4a"
+          "bytes": 1802796,
+          "sha256": "d5c3493fbe437556721e5418756eedf054d4f68ac8dd1d65e1f7cb5c27b834db"
         },
         {
           "file": "/catalogue/ja-003.json",
           "count": 3500,
-          "bytes": 1915590,
-          "sha256": "fa6e776e135723beab61e4f4ee496ccb1a7b556c23d2aa8b2ff1c667032e49ca"
+          "bytes": 1917483,
+          "sha256": "6f7a3c1d71f4b7630870cbbce813351f188b837bc9f821dc6a212be738e35e79"
         },
         {
           "file": "/catalogue/ja-004.json",
           "count": 3500,
-          "bytes": 1878426,
-          "sha256": "7333e707a542972a7b31f43cf1530f297cd4b88b4d06c6644b8536792008e7d8"
+          "bytes": 1873912,
+          "sha256": "604b52dd69477156747e8d01db88a726b39a9290e7b768a52e977e8352eeafaa"
         },
         {
           "file": "/catalogue/ja-005.json",
@@ -917,8 +917,8 @@
       "count": 28510,
       "imageRecords": 28359,
       "imageCoverage": 99.47,
-      "sha256": "a6fd094398c58d6c3de027e016121004dcd19379668808139e165dd2a0de0e83",
-      "bytes": 15155829,
+      "sha256": "6603620b7dc8bcfd5dfc7f3f59cb79fec2cb0caa8a787be095b592f3773e708d",
+      "bytes": 15156969,
       "detailFiles": {
         "japanese/2009-energies": "/catalogue/details/ja/569ca8550385f1a4a4b9.json",
         "japanese/25th-anniversary-collection": "/catalogue/details/ja/463a414615b4051c73b0.json",
@@ -931,7 +931,6 @@
         "japanese/adv-promos": "/catalogue/details/ja/b058d812b21dbf5691e2.json",
         "japanese/all-card-calendar-1998": "/catalogue/details/ja/58ebcb1a53dcd7045e95.json",
         "japanese/aqua-deck-kit": "/catalogue/details/ja/2deb21a31ea141de4ad2.json",
-        "japanese/aura-seeker": "/catalogue/details/ja/342d8fcf1c41fac7afbc.json",
         "japanese/black-white-promos": "/catalogue/details/ja/56c80ee8885f206b7810.json",
         "japanese/black-deck-kit": "/catalogue/details/ja/10bcd548016064c535ef.json",
         "japanese/corocoro-comics": "/catalogue/details/ja/1a59dcf48d5f3982d79e.json",
@@ -1183,6 +1182,7 @@
         "japanese/inteleon-vmax-high-class-deck": "/catalogue/details/ja/600a452be70e0c9d1bb5.json",
         "japanese/gengar-vmax-high-class-deck": "/catalogue/details/ja/b8bfd6d7a853a478ab5f.json",
         "japanese/dialga-ex-aegislash-ex-hyper-metal-chain-deck": "/catalogue/details/ja/44b820a58106f89bfbf3.json",
+        "japanese/aura-seeker": "/catalogue/details/ja/342d8fcf1c41fac7afbc.json",
         "japanese/heartgold-collection": "/catalogue/details/ja/941a534e3eed0b56be63.json",
         "japanese/violet-ex": "/catalogue/details/ja/7e8431056a02428c5131.json",
         "japanese/pokemon-card-game-battle-academy": "/catalogue/details/ja/f05e0a55fb550186b0a8.json",
@@ -1384,7 +1384,6 @@
         "japanese/adv-promos": "3dbe7a07b440430e2d0863ba25aabeb1c2f91207ec2766b1240fc6b40c6de758",
         "japanese/all-card-calendar-1998": "9a6864c336c18e26186be493aa24bc99a240eebce2b6486602e664a83090cd6c",
         "japanese/aqua-deck-kit": "8d89b3f811b1b2336281e3c38c69f077dd8611370ad4512c4adad5d20f94e0d8",
-        "japanese/aura-seeker": "5cb31655befe5bb241da6fbf6f5481224390bf2326152cdd021a044827bb5587",
         "japanese/black-white-promos": "805b81aa23e4d9f1cddbde5c076102f454ecc7cbf72d0adc91f3acba25729c16",
         "japanese/black-deck-kit": "261d07a2a5d690d757b0a63f974b889661a01b405da18fac020ed412109ffa3f",
         "japanese/corocoro-comics": "d012c684ce69da314f97f0cebc0b81edfde1b6390dce07e398e0eedd6c6a9841",
@@ -1636,6 +1635,7 @@
         "japanese/inteleon-vmax-high-class-deck": "0c8120a625451991cef9359b7cdefa96814682858594cd0ba1129783d675301a",
         "japanese/gengar-vmax-high-class-deck": "e56e566adcdeac8582544188d8d51933139e3ca343f3847dd6199cf58d923ba1",
         "japanese/dialga-ex-aegislash-ex-hyper-metal-chain-deck": "44293853a967c0ad9ec8bb85b7b69d31d863bcbb60304a993622bb842769ab79",
+        "japanese/aura-seeker": "1556bf4a070e938ad6d901f507a6bcd0039a0b752b8a682fb3bf5f076ac6ae96",
         "japanese/heartgold-collection": "ad4aa6fc177a1f20cc8e001cabef7da21f5e0efe37e2a8d97b905d9d658e7c92",
         "japanese/violet-ex": "a6574c0affdd3c7072c6c7a0846e4de948e81369e482762c4f83b3a6ed6743b7",
         "japanese/pokemon-card-game-battle-academy": "0d8c6c9b05d43b7f5f780ec59b6247bdf09cf18e3b28e9f09e204d1db38f7fb0",
@@ -1904,14 +1904,6 @@
           "cards": 2792,
           "imageRecords": 2792
         },
-        "Rare (R)": {
-          "cards": 1056,
-          "imageRecords": 1055
-        },
-        "Mega Ultra Rare (MUR)": {
-          "cards": 9,
-          "imageRecords": 9
-        },
         "Prism Rare (PR)": {
           "cards": 48,
           "imageRecords": 48
@@ -1931,6 +1923,14 @@
         "Mega Attack Rare (MA)": {
           "cards": 10,
           "imageRecords": 10
+        },
+        "Mega Ultra Rare (MUR)": {
+          "cards": 9,
+          "imageRecords": 9
+        },
+        "Rare (R)": {
+          "cards": 1056,
+          "imageRecords": 1055
         },
         "Radiant Rare (K)": {
           "cards": 19,
@@ -2205,7 +2205,7 @@
         "zh-hant/base-set": "7ff6bfef0a4986bfbb920e91bde1da04bf4d5486b7a76aa5edd1d84c9b32d726",
         "zh-hant/vstar-universe": "bbdab08b3ccfb53d642f3f28ab71b779fd287c96a9908408932e843d3e035ecb",
         "zh-hant/terastal-festival-ex": "15f6c5cc9f8704b72402eb64d2075c397d799049d2eda594181d413bb7847325",
-        "zh-hant/pokemon-card-151": "7a20b37a8edf72fdcf9e21587fc0cccd327a24e1939cd98321d92dfd4e9905ed",
+        "zh-hant/pokemon-card-151": "1aaa238a29379887cbda783950414f867027b69722fa835df7aa1936c0ff1b6b",
         "zh-hant/sword-shield-family-pokemon-card-game": "29233bf1c1b800c78954bfd10b3eb07c87ceb3a13b9cf7817a6dcc1f0d155bb4",
         "zh-hant/battle-region": "7cc6d5bbbb8d8d9b772f4b7173d9ee25bd853bf92143463aacda659223bc3064",
         "zh-hant/battle-partners": "605a91c4eaf8b9abec93b1a9ed75bbce09634853669eaadbc468a811d9ecca7b",
@@ -2299,7 +2299,7 @@
         "zh-hant/ruler-of-the-black-flame": "2e7661bd3aba48cb9a4399a1a9042aed1b20a8a43da887be912b9e684a78f911"
       },
       "sets": 137,
-      "variantCount": 16180,
+      "variantCount": 16198,
       "rarityCoverage": {
         "Unknown": {
           "cards": 5358,
@@ -2459,21 +2459,21 @@
         {
           "file": "/catalogue/zh-cn-002.json",
           "count": 3500,
-          "bytes": 1830608,
-          "sha256": "d45f8bf908a6079eaa0c8c12d9ec4d20cb041b51c30ce581d42c54d570c1ca3b"
+          "bytes": 1830631,
+          "sha256": "af9e0001e75c6e75ea2178d3431b82020e21501e15ab86660586ff1a0234bd83"
         },
         {
           "file": "/catalogue/zh-cn-003.json",
-          "count": 2983,
-          "bytes": 1570843,
-          "sha256": "3bd5f7fc8c4acab12a9ec3b41583f4733fa87f6826b225e3cdeed3034de16799"
+          "count": 2985,
+          "bytes": 1571835,
+          "sha256": "17a3463b0a290937ea8b63eceb854dbf1ec912dbbb8d938552c72596e3876b83"
         }
       ],
-      "count": 13483,
-      "imageRecords": 13483,
+      "count": 13485,
+      "imageRecords": 13485,
       "imageCoverage": 100.0,
-      "sha256": "02b149a6818e4b641aa19d845e9a53eb7e43e1aacbf9abeed6127c12184f3400",
-      "bytes": 7168568,
+      "sha256": "662ad9a7435daa5ec928133243334b6ff2f9b32f054098d730aa8aa4a786a106",
+      "bytes": 7169583,
       "detailFiles": {
         "zh-hans/30th-celebration-deluxe-deck-set": "/catalogue/details/zh-cn/641f648ae6feb1f58eb6.json",
         "zh-hans/30th-celebration": "/catalogue/details/zh-cn/fb8fa8604b8811269fab.json",
@@ -2717,7 +2717,7 @@
         "zh-hans/fearless-terastal": "4cf3bd58e981ae2e115af99d1f0580dc750a784151c795a4de24b8194bfb51a3",
         "zh-hans/stellar-crystal": "22610fa2f92daddaaae4c7b764b66fc173f6e69ae4a7674c882897b8eaccbd91",
         "zh-hans/shadow-of-glory": "2eb2fa449a61db8605255921686b5bb5bc3e007089c103182028de1308d08309",
-        "zh-hans/sv-chinese-promos": "797e09bbf107beb42a865123541c1c393883b392900644634d2e1b5b8e846bb7",
+        "zh-hans/sv-chinese-promos": "85cf1bf6533b4cd1bf6d5d49cf759b3b8c5cfc5e4834abe5903d092c80e349cd",
         "zh-hans/dynamax-clash-flame": "d3260ba98cecb341238e2257f5a1a2d151395a3066fd936db4769cc5787469f8",
         "zh-hans/dynamax-clash-thunder": "2ababf3de0a377a676e1e891340150b648695ac473d93eeee89bae109cae995a",
         "zh-hans/dynamax-tactics": "4f348f8da288565b6b970e2689f3602b6316d05427958cba07ba671b741db63b",
@@ -2761,7 +2761,7 @@
         "zh-hans/dragon-resurgence": "bf78bb1bef93964072520da00590c76003bfa06e9e59b38c338a7b6e43e1fc31"
       },
       "sets": 141,
-      "variantCount": 21449,
+      "variantCount": 21451,
       "rarityCoverage": {
         "Unknown": {
           "cards": 4482,
@@ -2804,8 +2804,8 @@
           "imageRecords": 3
         },
         "Promo": {
-          "cards": 748,
-          "imageRecords": 748
+          "cards": 750,
+          "imageRecords": 750
         },
         "Uncommon (U)": {
           "cards": 1662,
@@ -2889,7 +2889,7 @@
   "relationshipCoverage": {
     "verifiedArtworkGroups": 20197,
     "crossLanguageArtworkGroups": 19426,
-    "cardsInCrossLanguageArtworkGroups": 78945,
+    "cardsInCrossLanguageArtworkGroups": 78947,
     "verifiedLanguageExclusiveCards": 1243,
     "exclusiveArtworkGroups": 773,
     "exclusiveClassificationLimitation": "Exclusivity means the artwork appears in only one supported EN, JP or CN language category in the current CardCorpus catalogue; it is not a worldwide guarantee.",
@@ -2919,44 +2919,44 @@
       {
         "file": "/catalogue/search-000.json",
         "count": 7000,
-        "bytes": 2275668,
-        "sha256": "b981f9231849c352b97dc5c9cd54a9e9d477d750daaa5b910cb3c092fef6008d"
+        "bytes": 2276561,
+        "sha256": "db15b0b9ec96c9f9b07936cdf53b8b465325816c3c23b1314febbf7353700cf4"
       },
       {
         "file": "/catalogue/search-001.json",
         "count": 7000,
-        "bytes": 2067715,
-        "sha256": "95b0e2b1d61b639bb488c07003fc133961e7988cf57a073d19e4ef557c8b84ed"
+        "bytes": 2068933,
+        "sha256": "28d32c30a3238940276848107a59ac8a5c8c6c456b1eb5f57270720a61c50285"
       },
       {
         "file": "/catalogue/search-002.json",
         "count": 7000,
-        "bytes": 2131639,
-        "sha256": "c7c2cae5837799f2e2e4f55b449e83e46fd2d6b8267e5ba7da5eae8eaf34160d"
+        "bytes": 2126354,
+        "sha256": "011d990070f715608a82f97b7b1a8c64df0ea45f1bcb136fa0e068b0b943074b"
       },
       {
         "file": "/catalogue/search-003.json",
         "count": 7000,
-        "bytes": 2156908,
-        "sha256": "7d74cc1899937d54e85849b5f6b26a0132c29fc3bbe2dd03a581f43552c5529b"
+        "bytes": 2160903,
+        "sha256": "2568ed380fe2e07e9f10650259835cc3ad6d1a72ace735b97602ed9c98c8a93a"
       },
       {
         "file": "/catalogue/search-004.json",
         "count": 7000,
-        "bytes": 2119090,
-        "sha256": "ce7bec52b27b2fd5594f1343524c0724498cd3faaf495428e9cffcd59997757e"
+        "bytes": 2118721,
+        "sha256": "e9e04a5749cbb32e8f1ea79e096f398ac9df9a95985b8479c01ae607404b1f79"
       },
       {
         "file": "/catalogue/search-005.json",
         "count": 7000,
-        "bytes": 2224929,
-        "sha256": "50dbb79773993f0b86af74a03f64719848b4a00d7f0533f3dcc73b19002c8e98"
+        "bytes": 2234472,
+        "sha256": "65bd6ffd2c0fb305d40e12ea7ab56af794eadd5deffd2f274fadcf38f4fedae1"
       },
       {
         "file": "/catalogue/search-006.json",
         "count": 7000,
-        "bytes": 2346240,
-        "sha256": "65311881b887928017be5f840495c94ba84dde183557fc3755490925b22d2039"
+        "bytes": 2337385,
+        "sha256": "ee1fb8d8d18633cabc99aaad972a858386aaa0b7ed8c8b1d432af4e91add114e"
       },
       {
         "file": "/catalogue/search-007.json",
@@ -2973,24 +2973,24 @@
       {
         "file": "/catalogue/search-009.json",
         "count": 7000,
-        "bytes": 2206946,
-        "sha256": "feb295e4392421e1719072e698adce6a7421a61be86197aab5b5e2e52ed28770"
+        "bytes": 2206848,
+        "sha256": "8ce651db1c6635aefa50efae90ae76824fa10c8b7d0830968b78589ca101ac34"
       },
       {
         "file": "/catalogue/search-010.json",
         "count": 7000,
-        "bytes": 2211025,
-        "sha256": "2fcdcbc4b58473a2dce8887136526dcd188ce978fdfc0225f92273cb36776d7f"
+        "bytes": 2211042,
+        "sha256": "13ff941173bef37cfdc969f59dfd0d8313e56e84aed679bc9264eda7b5eac1d5"
       },
       {
         "file": "/catalogue/search-011.json",
-        "count": 5519,
-        "bytes": 1720531,
-        "sha256": "5f505d03c85f2f39e12b226215bf416ac192cd92da646c4400d9628ee6d29f91"
+        "count": 5521,
+        "bytes": 1721209,
+        "sha256": "f57e0f807ed1deb693f06b5811f813bd019f3268d93cf3764265b2a1eba08d47"
       }
     ],
-    "count": 82519,
-    "bytes": 25977494
+    "count": 82521,
+    "bytes": 25979231
   },
   "ownershipIdMigration": {
     "mappedLegacyIds": 32084,
